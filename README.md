@@ -8,7 +8,8 @@ SEC, keeps daily prices, and shows both side by side in a local web page.
 
 ![Home page: market strip, changes on the watchlist, new insider filings and the sectors](docs/images/home.png)
 
-*All screenshots use made-up companies and prices.*
+*The screenshots show public data of Apple, Microsoft, Nvidia, Alphabet, Amazon, Meta and Tesla through
+December 24, 2026, as examples, not recommendations.*
 
 ## What it does
 
@@ -71,7 +72,7 @@ have run a few commands. See [Upgrading](docs/GUIDE.md#upgrading-from-05x-or-ear
 
 | | |
 |---|---|
-| ![Stock page](docs/images/company.png) **Stock page**: chart, insider summary, recent trades, monthly history | ![Insider overview](docs/images/insider-overview.png) **Insider overview**: totals and companies with several buyers |
+| ![Stock page](docs/images/company.png) **Stock page**: chart, insider summary, recent trades, monthly history | ![Insider overview](docs/images/insider-overview.png) **Insider overview**: totals and the largest trades |
 | ![Monthly study](docs/images/monthly.png) **Monthly study**: each month's change, year by year | ![Sector rotation](docs/images/sector-rotation.png) **Sector rotation**: median change and rank in every month |
 | ![Sector performance](docs/images/sectors.png) **Sector performance**: the 11 sectors by period, with the chosen one's trend | ![Dark appearance](docs/images/company-dark.png) **Dark appearance**: a stock's insider trades beside its chart |
 

@@ -6,7 +6,7 @@ IIRP 是在自己电脑上运行的美股研究工具。它跟踪公司高管、
 
 ![首页：指数条、自选股变化、新的 Insider 申报与板块](docs/images/home.png)
 
-*截图里的公司、人名和价格都是编造的示例。*
+*截图用的是苹果、微软、英伟达、谷歌、亚马逊、Meta、特斯拉七家公司的公开数据，截至 2026-12-24，只作示例，不是推荐。*
 
 ## 能做什么
 
@@ -55,7 +55,7 @@ SEC 接收申报的时段里，一分钟内就会出现新申报。最近 6 个�
 
 | | |
 |---|---|
-| ![个股页](docs/images/company.png) **个股页**：K 线、Insider 摘要、近期交易、逐月历史 | ![Insider 总览](docs/images/insider-overview.png) **Insider 总览**：合计与多人买入的公司 |
+| ![个股页](docs/images/company.png) **个股页**：K 线、Insider 摘要、近期交易、逐月历史 | ![Insider 总览](docs/images/insider-overview.png) **Insider 总览**：合计与金额最大的交易 |
 | ![月度研究](docs/images/monthly.png) **月度研究**：逐年看每个月的涨跌 | ![板块轮动](docs/images/sector-rotation.png) **板块轮动**：每个月的中位涨幅与名次 |
 | ![板块表现](docs/images/sectors.png) **板块表现**：11 个板块各周期的涨跌，旁边是选中板块的走势 | ![深色外观](docs/images/company-dark.png) **深色外观**：个股的 Insider 交易与走势图并排 |
 

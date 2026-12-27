@@ -3,7 +3,8 @@
 **English** · [中文](GUIDE.zh-CN.md) · [Back to the README](../README.md)
 
 How each page works, where its numbers come from, and what to know about the data. The
-screenshots use synthetic sample data.
+screenshots show public data of seven large companies through December 24, 2026, as examples, not
+recommendations.
 
 - [After the first start](#after-the-first-start)
 - [Insider trades](#insider-trades)
@@ -31,7 +32,7 @@ colors for up and down. You can switch each automatic update off under
 
 ## Insider trades
 
-![Insider overview: totals of recent open-market trades and companies with several buyers](images/insider-overview.png)
+![Insider overview: totals of recent open-market trades and the largest sales](images/insider-overview.png)
 
 - **Home** shows on one screen what changed on your watchlist, the new insider filings of
   the whole market, and the sectors. Each filing gives the company, the insider and their
