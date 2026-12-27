@@ -1,0 +1,22 @@
+{
+  "en": {
+    "plain": "Plain, with a mark, on",
+    "disabled": "Disabled",
+    "link": "A link",
+    "filter": "Filters",
+    "news": "New filings, 2",
+    "star": "In the watchlist",
+    "settings": "Settings",
+    "tasks": "Tasks"
+  },
+  "zh": {
+    "plain": "普通、有新内容、已打开",
+    "disabled": "禁用",
+    "link": "链接",
+    "filter": "筛选",
+    "news": "新申报，2 条",
+    "star": "在自选里",
+    "settings": "设置",
+    "tasks": "任务"
+  }
+}

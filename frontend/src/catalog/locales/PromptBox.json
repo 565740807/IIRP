@@ -1,0 +1,26 @@
+{
+  "en": {
+    "edit": "A template of one's own",
+    "read": "Only to read and copy",
+    "missing": "Something it needs is missing",
+    "changed": "The built-in one is newer, in batches",
+    "title": "Event dates prompt",
+    "filled": "Find the dates of the events for SAMP over the last 8 years.",
+    "template": "Find the dates of the events for {{tickers}} over the last {{years}} years.",
+    "placeholders": "The words in braces are filled in from what you entered.",
+    "changed.note": "The built-in template has changed since you saved yours. Yours is kept; restore the default to use the new one.",
+    "rule": "At most 40 at a time, so that the AI answers all of them."
+  },
+  "zh": {
+    "edit": "自己改过的模板",
+    "read": "只能看和复制",
+    "missing": "还缺内容，不能复制",
+    "changed": "默认模板有更新，分批",
+    "title": "事件日期提示词",
+    "filled": "请查找 SAMP 近 8 年的事件日期。",
+    "template": "请查找 {{tickers}} 近 {{years}} 年的事件日期。",
+    "placeholders": "括号里的词会换成你填写的内容。",
+    "changed.note": "你保存模板之后，默认模板已更新。你的模板仍保留；要用新版请恢复默认。",
+    "rule": "每批最多 40 条，让 AI 一次答完。"
+  }
+}

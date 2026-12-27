@@ -1,0 +1,38 @@
+{
+  "en": {
+    "header": "Read in the page's header, with trades, a level and filings",
+    "own": "Its own hover text, today and the overnight price",
+    "candles": "Candles, crowded trades merged, one month marked",
+    "falling": "One month, falling, with a report day",
+    "years": "Five years, with zoom",
+    "noVolume": "Without volumes",
+    "empty": "No bars",
+    "buy": "Bought 10,000 shares",
+    "sell": "Sold 24,000 shares",
+    "target": "Level",
+    "filing": "8-K: results",
+    "overnight": "Overnight $209.00",
+    "month": "September",
+    "report": "Report",
+    "toCandles": "Candles",
+    "toLine": "Line"
+  },
+  "zh": {
+    "header": "在页面头部读价，带买卖、价位和申报",
+    "own": "自带提示，当天未收盘和夜盘价",
+    "candles": "K 线，买卖太密时合并，标出一个月",
+    "falling": "一个月，下跌，标出财报日",
+    "years": "五年，可以缩放",
+    "noVolume": "没有成交量",
+    "empty": "没有行情",
+    "buy": "买入 10,000 股",
+    "sell": "卖出 24,000 股",
+    "target": "价位",
+    "filing": "8-K：业绩",
+    "overnight": "夜盘 $209.00",
+    "month": "9 月",
+    "report": "财报",
+    "toCandles": "换成 K 线",
+    "toLine": "换成走势"
+  }
+}

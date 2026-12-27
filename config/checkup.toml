@@ -1,0 +1,34 @@
+# A stock's financial and trading checkup (backend/iirp/checkup): nine facts about each covered
+# company against the S&P 500, for display only.
+
+# Covered companies: the current S&P 500 and Nasdaq-100 members and the watched stocks (the codes
+# whose daily prices are kept long-term), about 600. Their SEC company facts
+# (data.sec.gov/api/xbrl/companyfacts, one request each, about 0.2 to 0.5 MB compressed) are read
+# while the machine is otherwise idle; only the values the checkup reads are kept.
+[fetch]
+enabled = true
+# After the first read, SEC's daily index (when listed) tells which covered
+# companies filed an annual or quarterly report; each is read again on the next run. Every
+# company is also read again after `refetch_days`, one without XBRL facts after `none_days`.
+refetch_days = 120
+none_days = 30
+# A failed read waits `retry_hours` doubled for each failure in a row, at most `retry_max_days`.
+retry_hours = 1
+retry_max_days = 7
+# Daily indexes read in one run at most (the first run starts from yesterday).
+index_days_per_run = 10
+# A run returns its worker thread after this many seconds and continues on the next claim.
+run_seconds = 600
+# Where the facts come from: "own" downloads each company's file as above and also reads the SEC
+# company facts kept for every covered company (config/sec-facts.toml) the same way, counting in
+# the run's result how the two compared ("parallel": same, explained by a filing one side has not
+# read yet, unexplained, unread, error reading them); "table" reads the kept facts, no daily
+# index, and reads a company again once its kept facts were read with a newer filing; a company
+# they cannot stand in for (not covered, never read, overdue there) is downloaded as with "own".
+source = "own"
+
+# Its turn on the idle-window lease (config/idle.toml): after the backfills that started before
+# it, with first claim on a tenth of tonight's lease time (a full read is about 600 requests).
+[idle]
+priority = 45
+share = 0.1

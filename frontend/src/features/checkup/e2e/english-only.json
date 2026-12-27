@@ -1,0 +1,6 @@
+{
+  "checkup.spec.ts": [
+    "the tab asks for the checkup only once opened and shows each kind of item",
+    "a bank's four items are not applicable; pending and not covered companies say why"
+  ]
+}

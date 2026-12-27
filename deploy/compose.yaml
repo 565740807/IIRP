@@ -1,0 +1,142 @@
+name: iirp-v1
+# Docker's json-file driver keeps container output without a limit by default.
+# Each container keeps at most 5 files of 20 MB; `docker logs` still reads the
+# rotated files. The worker writes its own rotated worker-events.log, so its
+# container output only holds what falls outside that log, such as startup failures.
+x-logging: &container-logs
+  driver: json-file
+  options:
+    max-size: 20m
+    max-file: '5'
+# The environment web and worker share.
+x-app-env: &app-env
+  IIRP_DATABASE_URL: postgresql+psycopg://iirp:${IIRP_DB_PASSWORD}@postgres:5432/${IIRP_DB_NAME:-iirp_v1}
+  IIRP_RUNTIME_DIR: /app/runtime
+  IIRP_MODE: ${IIRP_MODE:-production}
+  IIRP_SEC_USER_AGENT: ${IIRP_SEC_USER_AGENT:-}
+  IIRP_ALLOWED_HOSTS: ${IIRP_ALLOWED_HOSTS:-}
+  IIRP_PG_BIN: /usr/lib/postgresql/18/bin
+  # The restore check's scratch server (deploy/compose.restore-db.yaml). Always set:
+  # while that server is left out, the check fails instead of using the live server.
+  IIRP_RESTORE_DATABASE_URL: postgresql+psycopg://iirp:${IIRP_DB_PASSWORD}@restore-db:5432/postgres
+services:
+  postgres:
+    init: true
+    stop_grace_period: 35s
+    image: postgres:18.6-bookworm@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af
+    environment:
+      POSTGRES_USER: iirp
+      POSTGRES_PASSWORD: ${IIRP_DB_PASSWORD:?Set a private database password}
+      POSTGRES_DB: ${IIRP_DB_NAME:-iirp_v1}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U iirp -d "$$POSTGRES_DB" -t 2']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    # PGTune (PostgreSQL 18, web application, 2 GiB, 4 CPUs, 100 connections,
+    # HDD). The page cache counts toward mem_limit, so effective_cache_size
+    # assumes the remaining ~1.5 GiB of the container, not the host's memory.
+    command:
+      - postgres
+      # Restore shared buffers after a restart from the previous block map.
+      - -c
+      - shared_preload_libraries=pg_prewarm
+      - -c
+      - pg_prewarm.autoprewarm=on
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - wal_buffers=16MB
+      - -c
+      - min_wal_size=1GB
+      - -c
+      - max_wal_size=4GB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - random_page_cost=4
+      - -c
+      - effective_io_concurrency=2
+      - -c
+      - max_worker_processes=4
+      - -c
+      - max_parallel_workers_per_gather=2
+      - -c
+      - max_parallel_workers=4
+      - -c
+      - max_parallel_maintenance_workers=2
+    shm_size: 256m
+    mem_limit: 2g
+    logging: *container-logs
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ${IIRP_APP_IMAGE:-iirp-v1-app:0.1.0}
+    # The guest role's grants follow the tables, so they are applied after each migration
+    # (iirp.dbroles); without the guest entry the role cannot log in.
+    command: [sh, -c, 'python -m iirp.migrate upgrade heads && python -m iirp.dbroles ensure && exec python -m iirp.api.serve']
+    environment:
+      <<: *app-env
+      # Only the page checks the VPN login of a request (iirp.api.app.OwnerLogins).
+      IIRP_OWNER_LOGINS: ${IIRP_OWNER_LOGINS:-}
+      # Whether the worker has a Tiingo token, for the data page; the token stays the worker's.
+      IIRP_TIINGO_ENABLED: ${IIRP_TIINGO_API_KEY:+true}
+    volumes:
+      - app-runtime:/app/runtime
+    networks: &app-networks
+      - default
+      - restore
+    ports:
+      - '127.0.0.1:${IIRP_HTTP_PORT:-18081}:18081'
+      # The VPN's HTTPS proxy points here (IIRP_PROXY_PORT; unset: a free port nothing uses).
+      - '127.0.0.1:${IIRP_PROXY_PORT:-}:18082'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18081/health/ready',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 768m
+    logging: *container-logs
+  worker:
+    image: ${IIRP_APP_IMAGE:-iirp-v1-app:0.1.0}
+    command: [python, -m, iirp.jobs.worker]
+    environment:
+      <<: *app-env
+      IIRP_TIINGO_API_KEY: ${IIRP_TIINGO_API_KEY:-}
+    volumes:
+      - app-runtime:/app/runtime
+    networks: *app-networks
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 35s
+    # Per-job memory records for the week to 2026-12-07 peaked at 1.15 GB of
+    # anonymous memory, 1.35 GB counting pages already swapped out; the rest
+    # of the limit is reclaimable page cache. memswap_limit equal to mem_limit
+    # means no swap: swapped pages would go to the HDD that also holds the live
+    # database. Out of memory, the worker is killed and restarted by its
+    # restart policy, and its leased jobs are retried.
+    mem_limit: 2g
+    memswap_limit: 2g
+    logging: *container-logs
+networks:
+  restore:
+    internal: true
+volumes:
+  postgres-data:
+  app-runtime:

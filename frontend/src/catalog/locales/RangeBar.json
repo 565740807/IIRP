@@ -1,0 +1,10 @@
+{
+  "en": {
+    "levels": "Stretches, lines and the price; one outside stays at the edge",
+    "position": "The price before (hollow) and now (filled) between two lines"
+  },
+  "zh": {
+    "levels": "几段、几条线和现价；超出范围的贴在边上",
+    "position": "之前（空心）和现在（实心）的价格，在两条线之间"
+  }
+}

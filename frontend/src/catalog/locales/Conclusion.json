@@ -1,0 +1,34 @@
+{
+  "en": {
+    "three": "Three figures",
+    "more": "A note, a button and another feature's figure",
+    "alone": "The sentence alone",
+    "loading": "Its place while it is read",
+    "answer": "October rose in 7 of the last 10 years, by a median of 2.4%.",
+    "long": "In the 20 sessions after a report, the stock beat the S&P 500 by 1.8 points on average; the range does not include 0.",
+    "note": "41 events, 2016–2025. Past statistics, not a forecast.",
+    "change": "Change conditions",
+    "up": "Years up",
+    "up.info": "Month open to month close.",
+    "best": "Best",
+    "worst": "Worst",
+    "extra": "Match",
+    "extra.unit": "of 1"
+  },
+  "zh": {
+    "three": "三个数字",
+    "more": "小字、按钮、其他模块的数字",
+    "alone": "只有一句话",
+    "loading": "读取时的占位",
+    "answer": "过去 10 年里 10 月涨了 7 次，中位涨幅 2.4%。",
+    "long": "财报公布后的 20 天，平均比标普 500 多赚 1.8 个百分点；区间不含 0，差别比较明确。",
+    "note": "41 次，2016–2025 年。历史统计，不是预测。",
+    "change": "修改条件",
+    "up": "上涨次数",
+    "up.info": "月初开盘到月末收盘。",
+    "best": "最好",
+    "worst": "最差",
+    "extra": "吻合度",
+    "extra.unit": "满分 1"
+  }
+}

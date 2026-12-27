@@ -1,0 +1,44 @@
+# Added by ./iirp while IIRP_GUEST_PORT is set: the guest entry (iirp.access).
+# web-guest runs the same image as web with IIRP_GUEST=1, so only routes marked for guests
+# answer, and connects as the guest database role, which web's start sets up from
+# IIRP_GUEST_DB_PASSWORD (iirp.dbroles; ./iirp start writes a random one into the private
+# env file). The guest process checks its role before it serves and stops when the role
+# could write. It runs no migrations and no worker, and reads source files read-only.
+services:
+  web:
+    environment:
+      IIRP_GUEST_DB_PASSWORD: ${IIRP_GUEST_DB_PASSWORD:?Run ./iirp start to create the guest database password}
+  web-guest:
+    image: ${IIRP_APP_IMAGE:-iirp-v1-app:0.1.0}
+    # At most 8 requests at a time; more get 503, which the page retries. Guests' filters are
+    # computed on request and read the database's disk.
+    command: [python, -m, uvicorn, iirp.api.app:app, --host, 0.0.0.0, --port, '18081', --limit-concurrency, '8']
+    environment:
+      IIRP_DATABASE_URL: postgresql+psycopg://iirp_guest:${IIRP_GUEST_DB_PASSWORD:?Run ./iirp start to create the guest database password}@postgres:5432/${IIRP_DB_NAME:-iirp_v1}
+      IIRP_GUEST: '1'
+      # Only the guest process names guests' sandboxes; the worker sees their names only.
+      # ./iirp start creates it; without it the guest process stops before serving, while
+      # ./iirp stop, status and backup keep working on a host that has not started since.
+      IIRP_GUEST_PRINCIPAL_KEY: ${IIRP_GUEST_PRINCIPAL_KEY:-}
+      IIRP_RUNTIME_DIR: /app/runtime
+      IIRP_MODE: ${IIRP_MODE:-production}
+      IIRP_ALLOWED_HOSTS: ${IIRP_ALLOWED_HOSTS:-}
+    volumes:
+      - app-runtime:/app/runtime:ro
+    ports:
+      - '127.0.0.1:${IIRP_GUEST_PORT:?Set the guest entry port}:18081'
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18081/health/ready',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: '5'

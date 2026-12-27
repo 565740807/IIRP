@@ -1,0 +1,28 @@
+{
+  "en": {
+    "tones": "Tones",
+    "tone.neutral": "Form 4",
+    "tone.strong": "New",
+    "tone.up": "Rising",
+    "tone.down": "Falling",
+    "tone.warn": "Delayed",
+    "tone.doubt": "Uncertain",
+    "card": "On a card",
+    "icon": "With an icon",
+    "long": "Words that do not fit",
+    "long.text": "Director and owner of more than ten percent"
+  },
+  "zh": {
+    "tones": "色调",
+    "tone.neutral": "表格 4",
+    "tone.strong": "新",
+    "tone.up": "上涨",
+    "tone.down": "下跌",
+    "tone.warn": "延迟",
+    "tone.doubt": "不确定",
+    "card": "放在卡片上",
+    "icon": "带图标",
+    "long": "放不下的文字",
+    "long.text": "董事兼持股超过百分之十的股东，同时担任审计委员会主席"
+  }
+}

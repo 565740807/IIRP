@@ -1,0 +1,41 @@
+# Normal product defaults. Development probe budgets are separate.
+#
+# SEC filings and the transactions parsed from them are kept permanently.
+# Daily prices of S&P 500 and Nasdaq-100 members, watched stocks, sector and
+# industry-group ETFs and benchmarks are kept long-term and updated daily
+# (config/refresh.toml [long_prices]). A stock that leaves the index lists keeps
+# its history and daily updates (studies over past members need it); one never
+# listed within the kept years leaves when it leaves the watchlist. Other daily
+# prices are a 24-hour cache:
+# each security is fetched as one
+# request for the needed range plus a month of buffer, reused by every view
+# for 24 hours after the fetch, and then deleted with the results computed
+# from it. Home-page quotes keep their own short cache. SEC company facts of the S&P 500
+# and Nasdaq-100 members since the kept price history starts (former members too) and of
+# the watched stocks' companies are kept permanently, each filing's values of the concepts in
+# config/sec-facts.toml, and read again when SEC's daily index lists a new report of them.
+[normal_usage]
+timezone = "America/New_York"
+insider_history_months = 6
+# Past years a price request reads when it names neither years nor dates; the pages' default
+# (iirp.analysis.research DEFAULT_YEARS). The long-term store's years are in config/refresh.toml.
+price_history_years = 10
+price_cache_hours = 24
+price_buffer_days = 31
+sec_requests_per_second = 2
+
+[development_tests]
+sec_pages_per_probe = 1
+sec_items_per_page = 10
+market_tickers_per_probe = 1
+market_period = "5d"
+provider_deadline_seconds = 25
+source_cooldown_seconds = 60
+failure_cooldown_seconds = 900
+scheduled_probe_interval_minutes = 30
+
+# Finished automatic tasks and the batches of automatic demands (iirp.jobs.retention),
+# including the quotes a page asks for on its own, are deleted after this many days. What
+# a person asked for is kept.
+[retention]
+automatic_days = 30

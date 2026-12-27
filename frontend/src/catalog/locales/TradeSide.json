@@ -1,0 +1,16 @@
+{
+  "en": {
+    "sides": "Buy, sell, neither",
+    "gift": "Gift",
+    "words": "With a finer name",
+    "exercise": "Sale after an option exercise",
+    "mark": "Mark alone, named for a screen reader"
+  },
+  "zh": {
+    "sides": "买入、卖出、都不是",
+    "gift": "赠与",
+    "words": "更细的名称",
+    "exercise": "行权后卖出",
+    "mark": "只有记号，读屏仍能读出"
+  }
+}

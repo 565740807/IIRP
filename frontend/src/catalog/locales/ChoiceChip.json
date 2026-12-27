@@ -1,0 +1,36 @@
+{
+  "en": {
+    "choices": "One of several",
+    "groups": "Under headings",
+    "disabled": "Disabled",
+    "period": "Period",
+    "note": "By trade date.",
+    "days.7": "7 days",
+    "days.30": "30 days",
+    "days.90": "90 days",
+    "person": "Person",
+    "officers": "Officers",
+    "funds": "Funds",
+    "person.a": "Alex Sample",
+    "person.b": "Blair Sample",
+    "person.c": "Sample Capital",
+    "person.long": "The Sample Family Foundation for the Advancement of Science"
+  },
+  "zh": {
+    "choices": "几个里选一个",
+    "groups": "分组",
+    "disabled": "禁用",
+    "period": "时间",
+    "note": "按交易日期。",
+    "days.7": "7 天",
+    "days.30": "30 天",
+    "days.90": "90 天",
+    "person": "人",
+    "officers": "高管",
+    "funds": "机构",
+    "person.a": "陈示例",
+    "person.b": "林示例",
+    "person.c": "示例资本",
+    "person.long": "示例家族科学发展基金会及其关联的投资管理有限合伙企业"
+  }
+}

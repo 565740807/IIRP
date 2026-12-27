@@ -1,0 +1,16 @@
+{
+  "en": {
+    "variants": "Variants, size control",
+    "disabled": "Disabled",
+    "icon": "With an icon",
+    "save": "Save and run",
+    "add": "Add a condition"
+  },
+  "zh": {
+    "variants": "全部变体，尺寸 control",
+    "disabled": "禁用",
+    "icon": "带图标",
+    "save": "保存并运行",
+    "add": "加一个条件"
+  }
+}

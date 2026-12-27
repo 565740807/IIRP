@@ -1,0 +1,247 @@
+# Refresh cadence, the only place these intervals are set.
+#
+# The worker makes every external request. A browser only asks whether
+# anything is due while a page is visible; the server coalesces those asks
+# across tabs, so more open tabs never mean more SEC or Yahoo requests.
+# Times are US Eastern; trading days follow the NYSE calendar.
+
+[sec]                       # latest Form 3/4/5 filings
+premarket_seconds = 120     # SEC business days 06:00-09:30, and SEC days the market is closed
+session_seconds = 60        # trading days 09:30-22:00 (EDGAR accepts filings until 22:00)
+night_seconds = 1800        # 22:00-06:00
+non_business_seconds = 3600 # weekends and federal holidays
+
+[quotes]                    # the home strip's instruments and stock quotes (Yahoo)
+session_seconds = 60        # during the instrument's own regular session
+extended_seconds = 300      # US pre-market 04:00-09:30 and after-hours 16:00-20:00
+# Stock pages showing overnight trades (20:00-04:00 before a session) ask this often; other
+# callers fetch nothing overnight. A trade older than overnight_quiet_seconds shows its time.
+overnight_seconds = 300
+overnight_quiet_seconds = 2400
+# Otherwise closed: no refresh until the next session; the last close is shown with its date.
+# In session a quote is marked delayed once it is older than overdue_factor times the
+# interval it was scheduled with (so 10 minutes for a 5-minute cadence), and never
+# before overdue_seconds.
+overdue_factor = 2
+overdue_seconds = 180
+
+[index_constituents]        # S&P 500 and Nasdaq-100 membership lists (unofficial public sources)
+weekday = "saturday"        # one fixed weekly update, US Eastern
+time = "08:00"
+retry_seconds = 21600       # after a failed attempt, try again 6 hours later; the last good list stays
+
+[browser]                   # an open page; everything pauses while the tab is hidden
+home_poll_seconds = 10      # re-read the saved quotes (local database only)
+feed_poll_seconds = 5       # check for newly published Insider filings (local database only)
+ensure_seconds = 30         # ask the server whether a SEC or quote refresh is due
+overview_poll_seconds = 60  # re-read the Insider overview; new filings and quotes change it slowly
+
+[long_prices]
+history_years = 10         # complete past years, kept from January 1 of the first
+time = "17:30"             # completed NYSE sessions, US Eastern
+# A session's daily bar counts as final this many minutes after the actual close (early
+# closes included): saving bars, "update now" and analysis cutoffs stop at the session
+# before until then, and pages show the closing quote as provisional. From then until the
+# daily update, a study that needs the session fetches its series' recent sessions at once.
+# Measured on 2026-10-30: Yahoo's closing prices last changed at 16:12-16:16 for stocks
+# (the closing auction) and 16:25-16:30 for ETFs, then matched the 17:30 bars; an open can
+# alternate between two values even later, which the daily update corrects.
+close_settle_minutes = 45
+recent_sessions = 10
+relative_tolerance = 0.00001
+absolute_tolerance = 0.0001
+retry_seconds = 21600
+latest_retry_seconds = 1800
+latest_retry_until = "20:00"
+latest_retry_attempts = 5  # including the first response missing only the latest session
+# After the short retries, a series still without the latest session's own bar is asked again at
+# these times (US Eastern, a time before noon is the next day's), then every retry_seconds. From
+# 2026-11-23 to 2026-12-22 nearly every bar missing at 19:59 was there at 01:30; the few asked
+# around 21:40 one evening had theirs already.
+latest_evening_retries = ["21:45", "01:30"]
+# A past index member's first download, and that of a series an installed feature keeps,
+# runs only while idle: trading days from the evening to the next morning, and all day on
+# weekends and market holidays.
+idle_evening = "20:00"
+idle_morning = "04:00"
+former_backfill_per_round = 40
+unavailable_retry_days = 30  # a past member Yahoo has no prices for (delisted, renamed)
+# A former member's or watched stock's saved prices are kept, not replaced, when a fetch
+# answers only from this many days after its first saved bar (or after the asked start
+# for recent sessions): Yahoo then serves a later company under the code. A refetch of
+# the same company starts within days of it (holidays, a halt); a later holder only
+# after the company stopped trading, normally months or years. A whole-range answer with no
+# bar after the day the code last left an index is the past member's own last bars (Yahoo
+# answers a delisted code with its last bar or two): kept apart, not a later holder's.
+reused_gap_days = 30
+# A whole-range fetch of any series keeps its saved bars, adding only sessions none holds,
+# when the answer starts ``reused_gap_days`` after the first saved bar (or the asked start)
+# or holds fewer sessions than this share of the saved ones in the range; the series then
+# waits ``retry_seconds`` as after a failed attempt. A refetch of the same history returns
+# about as many sessions (a corrected or newly missing day changes a few), so half is far
+# from any correction; Yahoo has answered a stock that stopped trading with its last bar
+# only. A loss of older years alone is caught by the first-bar rule.
+truncated_share = 0.5
+# When some saved bars were written by a fallback source (``long_price_bar.provider``), the
+# sessions are added only on their basis: the answer must share sessions with the saved bars,
+# and their closes differ by at most this median relative difference there (a split rebases
+# one source's prices and not the other's), on at least join_min_shared sessions (one close
+# alone can agree within the tolerance by chance).
+join_tolerance = 0.02
+join_min_shared = 5
+# A current list's series answered without a bar for this many sessions after its last
+# one counts as halted (its stock may be suspended or delisted while still listed): it is
+# tried at most once a day and reported with its own notice instead of late, and those
+# sessions are accepted as missing without another whole-range fetch. A listed stock that
+# trades has a bar every session; Yahoo has been a session late for one stock at a time,
+# never three in a row, so one or two missing sessions are still retried and reported late.
+halted_sessions = 3
+# A series answered without any bar on this many sessions in a row is tried once a week
+# instead of once a day, when it has stopped trading (``quiet`` or ``halted``, and no bar
+# for ``silent_bar_sessions`` sessions) or never had a bar; the long-term status lists it
+# as having no prices at the source. An answer counts once per session asked: retries the
+# same day (a late close), weekends and holidays add nothing. A trading stock's recent
+# window holds bars every session, and a late close still answers the sessions before it,
+# so a week of empty answers is a code the source no longer serves (a delisted company,
+# or a series it never published). Its first bar brings back the daily tries.
+silent_answers = 5
+silent_bar_sessions = 20
+
+# Past index members whose company trades on under another code: a rename, or a new holding
+# company exchanging its shares one for one. Yahoo drops a code's history when the code goes,
+# and serves the company's whole history under the new one, so the past member's series is
+# downloaded from the new code (old = "new"); it keeps the old code's name and dates. Listed
+# only where the new code holds prices from before the old one last left an index, and the
+# new code's own index intervals do not overlap the old one's (no company counted twice).
+# Checked against Yahoo on 2026-12-08 (CCEP and VMRK on 2026-12-21): every new code answers
+# from 2016-01-04.
+[long_prices.renamed]
+ADS = "BFH"    # Alliance Data Systems renamed Bread Financial Holdings (2022), same CIK
+# Coca-Cola Enterprises became Coca-Cola European Partners (2016): one share and $14.50 for
+# each; Yahoo has the cash as a dividend on 2016-05-31.
+CCE = "CCEP"
+DPS = "KDP"    # Dr Pepper Snapple Group renamed Keurig Dr Pepper (2018), same CIK
+DWDP = "DD"    # DowDuPont renamed DuPont de Nemours (2019), same CIK
+EQR = "VMRK"   # Equity Residential took a new name and code after merging AvalonBay (2026)
+FBHS = "FBIN"  # Fortune Brands Home & Security renamed Fortune Brands Innovations (2022)
+GPS = "GAP"    # The Gap, Inc. moved from GPS to GAP (2024), same CIK
+HFC = "DINO"   # HollyFrontier became HF Sinclair, shares exchanged one for one (2022)
+MYL = "VTRS"   # Mylan N.V. became Viatris, shares exchanged one for one (2020)
+NLOK = "GEN"   # NortonLifeLock (Symantec) renamed Gen Digital (2022), same CIK
+WYN = "TNL"    # Wyndham Worldwide renamed Wyndham Destinations, then Travel + Leisure
+
+[manual_refresh]           # "Update now" on a chart, and on all long-term series
+cooldown_seconds = 120     # one request per stock in this time; the button says how long to wait
+seconds_per_symbol = 2.0   # estimate for updating all long-term series, until a finished run measures it
+
+[today_candle]             # the provisional candle of the current session on stock charts
+cache_seconds = 120        # a visible chart asks for a new snapshot at most this often
+
+[tiingo]                   # Starter plan; fixed provider limits for this adapter
+requests_per_hour = 50
+requests_per_day = 1000
+symbols_per_month = 500
+bytes_per_month = 1000000000
+# Tiingo's answer replaces a series' bars only when it holds every saved session and, on
+# them, the median close difference from the saved bars is at most this: the same company on
+# the same split basis. Otherwise the series keeps its saved bars only.
+basis_tolerance = 0.02
+# A former member is matched to the one catalogue listing of its code, lasting
+# reused_gap_days or more, that meets its retained membership spans. The listing must be a USD
+# stock covering every span that stopped trading at least active_days before the catalogue
+# was written (Yahoo no longer has the code; one still trading under it is another company's).
+# An index removal takes effect up to removal_grace_days after an acquired company's last
+# trade; the spans end at the last trade.
+removal_grace_days = 10
+active_days = 30
+# How far (relative) the unadjusted closes may be from an entry's published ones ("closes").
+close_tolerance = 0.005
+
+# The latest session's bar when Yahoo publishes it late (iirp.market.tiingo_latest): of the
+# stocks and funds the evening's work reads, one still without the session after Yahoo's short
+# retries is asked of Tiingo, and Yahoo's bar replaces Tiingo's when it comes. Needs a token.
+[tiingo.latest]
+enabled = true
+# US Eastern, after the short retries (latest_retry_until). Tiingo has most US prices at 17:30
+# and exchanges send corrections until 20:00 (https://www.tiingo.com/documentation/end-of-day).
+# Asked until the next session opens.
+time = "20:20"
+retry_seconds = 3600       # after an answer without the bar, or a failed request
+attempts = 3               # per code and session
+requests_per_session = 60
+# Codes only this asks for, of symbols_per_month: the rest is left to former members' history.
+# others_per_month bounds the codes after the first group (the benchmarks, the stocks watched
+# and followed, kept series, and the ``largest`` index members by market value).
+symbols_per_month = 300
+others_per_month = 200
+largest = 110
+reserved_per_hour = 25     # of requests_per_hour, on trading days
+# Tiingo's bar is saved only when its answer also agrees with Yahoo's saved bars of the sessions
+# before, at least check_sessions of them, on every one: the same security on the same basis.
+# In 875 sessions both sources had (2023-05 to 2026-10), closes were the same to 1e-7, and
+# volumes within 1.5% on 99.5% of them, 3.5% at most.
+check_sessions = 5
+close_tolerance = 0.001
+volume_tolerance = 0.1
+max_move = 0.25            # a larger move from the last close waits for Yahoo (an untold split)
+
+# Former member -> the Tiingo listing holding its history, where the rules above cannot find
+# it: a company renamed or trading over the counter under another code, or a stock the
+# catalogue labels an ETF (etf = true). "listed" is the listing's first day in the public
+# catalogue (supported_tickers.csv) as checked on 2026-12-08 or 2026-12-21: a changed record is
+# not used until it is checked again. "through" is the last day a price can be the member's
+# security's; later ones are not its own (a cancelled share, or another company's under the
+# code). "closes" are its closing prices as published at the time: a history without them is
+# not saved. They tell share classes, or two companies listed under the code at once, apart.
+[tiingo.tickers]
+# Discovery Series A became Warner Bros. Discovery on 2022-04-11, one share for one, same CIK.
+DISCA = { ticker = "WBD", listed = 2005-07-08, through = 2022-04-08 }
+# First Republic Bank: the NYSE halted it after 2023-04-28; FRCB over the counter after.
+FRC = { ticker = "FRCB", listed = 2010-12-09, through = 2023-04-28 }
+# Starwood Hotels & Resorts: halted before the open on 2016-09-23 (Marriott merger).
+HOT = { ticker = "HOT", listed = 2016-01-04, through = 2016-09-22, etf = true }
+# L3 Technologies: the Harris merger closed on 2019-06-29.
+LLL = { ticker = "LLL", listed = 1998-05-19, through = 2019-06-28, etf = true }
+# Mallinckrodt, MNKKQ in Chapter 11; the old shares were cancelled on 2022-06-16.
+MNK = { ticker = "MNKKQ", listed = 2013-06-17, through = 2022-06-15 }
+# Total System Services: the Global Payments merger closed on 2019-09-18.
+TSS = { ticker = "TSS", listed = 1989-06-30, through = 2019-09-17, etf = true }
+# Bed Bath & Beyond, BBBYQ in Chapter 11; the shares were cancelled on 2023-09-29.
+BBBY = { ticker = "BBBYQ", listed = 1992-06-05, through = 2023-09-28 }
+# Endo International, ENDPQ from 2022-08-26; the shares were cancelled on 2024-04-23.
+ENDP = { ticker = "ENDPQ", listed = 2000-07-18, through = 2024-04-22 }
+# SVB Financial Group: Nasdaq halted it before the open on 2023-03-10 and it never traded
+# there again (SIVBQ over the counter until the shares were cancelled on 2024-11-07).
+SIVB = { ticker = "SIVBQ", listed = 1990-03-26, through = 2023-03-09 }
+# Signature Bank: Nasdaq halted it before the open on 2023-03-13 at a last sale of $70.00; it
+# traded over the counter later, still as SBNY.
+SBNY = { ticker = "SBNY", listed = 2004-03-23, through = 2023-03-10, closes = { 2023-03-10 = 70.00 } }
+# Coterra Energy, Cabot Oil & Gas (COG) until 2021-10-01: its own listing since 1990, beside
+# Contura Energy's, which had the code CTRA from 2018 to 2021. The close is COG's, from the
+# Cimarex merger prospectus.
+CTRA = { ticker = "CTRA", listed = 1990-02-08, through = 2026-05-06, closes = { 2021-05-21 = 17.81 } }
+# Ensco, renamed Valaris in 2019 and VALPQ after the NYSE suspended it on 2020-08-19; the old
+# shares were cancelled in 2021. The close is from the 2016 10-K.
+ESV = { ticker = "VALPQ", listed = 1991-01-02, through = 2020-08-18, closes = { 2016-06-30 = 9.71 } }
+# Liberty Interactive Series A (QVCA, QRTEA from 2018), QVCGA from 2025-02-24, then QVCAQ in
+# Chapter 11. The close is QVCA's in the HSN offer ($40.36 for 1.65 shares).
+QRTEA = { ticker = "QVCAQ", listed = 2006-05-10, through = 2025-02-21, closes = { 2017-07-05 = 24.46 } }
+# Twenty-First Century Fox Class A and Class B (FOXA and FOX until 2019-03-12), last traded the
+# day before the Disney merger closed on 2019-03-20. The index list spells them TCFCA and TCFCB.
+# The closes are from the merger proxy statement.
+TCFCA = { ticker = "TFCFA", listed = 1996-03-11, through = 2019-03-19, closes = { 2017-11-03 = 24.97, 2018-05-25 = 39.02 } }
+TCFCB = { ticker = "TFCF", listed = 1987-12-30, through = 2019-03-19, closes = { 2017-11-03 = 24.43, 2018-05-25 = 38.52 } }
+# IHS Markit (listed as Markit in 2014): the S&P Global merger closed on 2022-02-28.
+INFO = { ticker = "INFO", listed = 2014-06-19, through = 2022-02-28, etf = true }
+# Codes given to another security since, under Tiingo's own name for the old one. Cameron
+# (Schlumberger, 2016-04-01), Plum Creek Timber (Weyerhaeuser, 2016-02-19), TECO Energy
+# (Emera, 2016-07-01), DIRECTV (AT&T, 2015-07-24), and NII Holdings before its Chapter 11.
+CAM = { ticker = "CAM-RETIRED-514", listed = 1995-07-05, through = 2016-04-01 }
+PCL = { ticker = "PCL-RETIRED-2277", listed = 1989-06-02, through = 2016-02-19 }
+TE = { ticker = "TE1", listed = 1993-08-31, through = 2016-07-01 }
+DTV = { ticker = "DTV1", listed = 2003-12-23, through = 2015-07-24 }
+NIHD = { ticker = "NIHD1", listed = 2002-11-21, through = 2014-09-24 }
+
+# Former member -> sessions it did not trade (a halt), checked by hand: the only sessions its
+# Tiingo history may lack between its first and last bar.
+[tiingo.halts]

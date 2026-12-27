@@ -1,0 +1,40 @@
+{
+  "en": {
+    "quotes": "Across the top of a page",
+    "lines": "Loading, as text",
+    "list": "Loading, as a list",
+    "chart": "Loading, as a chart",
+    "empty": "Nothing",
+    "failed": "Could not be read",
+    "stale": "A refresh failed",
+    "content": "The content",
+    "at": "Dec 21, 15:35 ET",
+    "day": "Dec 24",
+    "next": "Dec 28, 9:30 ET",
+    "notice": "Prices are being filled in",
+    "notice.text": "12 of 40 stocks are done.",
+    "open": "Open",
+    "empty.title": "Nothing matches",
+    "empty.reason": "Loosen a filter and look again.",
+    "failed.reason": "The database is busy."
+  },
+  "zh": {
+    "quotes": "整页顶上的提示",
+    "lines": "加载中：文字",
+    "list": "加载中：列表",
+    "chart": "加载中：图",
+    "empty": "没有数据",
+    "failed": "读取失败",
+    "stale": "刷新失败，内容还在",
+    "content": "有内容",
+    "at": "12 月 21 日 15:35（美东）",
+    "day": "12 月 24 日",
+    "next": "12 月 28 日 9:30（美东）",
+    "notice": "正在补齐价格",
+    "notice.text": "40 只里完成了 12 只。",
+    "open": "查看",
+    "empty.title": "没有符合条件的",
+    "empty.reason": "放宽筛选再看看。",
+    "failed.reason": "数据库较忙。"
+  }
+}

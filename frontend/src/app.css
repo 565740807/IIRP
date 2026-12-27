@@ -1,0 +1,4 @@
+/* The application's stylesheet: index.css without the classes that only the component catalog,
+ * which loads index.css itself, uses. */
+@import "./index.css";
+@source not "./catalog";

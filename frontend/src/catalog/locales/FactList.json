@@ -1,0 +1,22 @@
+{
+  "en": {
+    "facts": "Names and values",
+    "cap": "Market value",
+    "change": "Change today",
+    "float": "Shares that trade freely",
+    "float.info": "Shares outstanding less those held by insiders.",
+    "long": "Long names and values",
+    "long.name": "Name of the reporting owner and relationship to the issuer",
+    "long.value": "Director, chief executive officer and owner of more than ten percent"
+  },
+  "zh": {
+    "facts": "名称和值",
+    "cap": "市值",
+    "change": "今日涨跌",
+    "float": "自由流通股",
+    "float.info": "流通在外的股份减去内部人持有的部分。",
+    "long": "很长的名称和值",
+    "long.name": "申报人姓名以及与发行公司的关系",
+    "long.value": "董事、首席执行官，同时是持股超过百分之十的股东"
+  }
+}

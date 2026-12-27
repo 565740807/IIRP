@@ -1,0 +1,22 @@
+{
+  "en": {
+    "plain": "Counts of two sides to one scale",
+    "pick": "Counts that can be pressed; one row cannot",
+    "up": "Bought",
+    "down": "Sold",
+    "today": "Filed today",
+    "month": "Filed earlier this month",
+    "amended": "Amended",
+    "none": "One side not looked at"
+  },
+  "zh": {
+    "plain": "两个方向的个数，同一把尺",
+    "pick": "个数可以点；其中一行不能点",
+    "up": "买入",
+    "down": "卖出",
+    "today": "今天申报",
+    "month": "本月早些时候申报",
+    "amended": "修订",
+    "none": "有一边没有统计"
+  }
+}

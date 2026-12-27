@@ -1,0 +1,18 @@
+{
+  "en": {
+    "filled": "With values",
+    "inherited": "Left empty: what holds then",
+    "wrong": "A wrong value",
+    "holds": "Days after a report",
+    "add": "+ add",
+    "error": "300 is over 250 sessions."
+  },
+  "zh": {
+    "filled": "有几个值",
+    "inherited": "留空时实际用的值",
+    "wrong": "有一个值不对",
+    "holds": "财报后的天数",
+    "add": "+ 添加",
+    "error": "300 超过 250 个交易日。"
+  }
+}

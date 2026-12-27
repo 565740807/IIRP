@@ -1,0 +1,13 @@
+# Added by ./iirp when IIRP_RESTORE_DEVICE is set in deploy/.env: the restore check's
+# scratch server (restore-db) reads and writes that block device, the disk holding
+# IIRP_RESTORE_HOST_DIR, at most at these rates, so a check leaves the disk to its other
+# users. Rates take a unit (kb, mb, gb), as in `docker run --device-read-bps`.
+services:
+  restore-db:
+    blkio_config:
+      device_read_bps:
+        - path: ${IIRP_RESTORE_DEVICE}
+          rate: ${IIRP_RESTORE_READ_RATE:-60mb}
+      device_write_bps:
+        - path: ${IIRP_RESTORE_DEVICE}
+          rate: ${IIRP_RESTORE_WRITE_RATE:-40mb}

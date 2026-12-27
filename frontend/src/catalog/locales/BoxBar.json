@@ -1,0 +1,14 @@
+{
+  "en": {
+    "rows": "Rows on one axis, zero dashed; without numbers a dash",
+    "up": "Median +2%, middle half −3% to +8%",
+    "down": "Median −4%, middle half −11% to +2%",
+    "none": "No numbers"
+  },
+  "zh": {
+    "rows": "几行共用一条轴，虚线是 0；没有数时是短横",
+    "up": "中位 +2%，中间一半 −3% 到 +8%",
+    "down": "中位 −4%，中间一半 −11% 到 +2%",
+    "none": "没有数"
+  }
+}

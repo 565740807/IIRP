@@ -1,0 +1,61 @@
+# Background work that runs only while the machine is otherwise idle (backend/iirp/jobs/idle.py):
+# backfills and recomputes of optional features, and a past index member's first price download.
+#
+# The window: US Eastern trading days from refresh.toml [long_prices] idle_evening to
+# idle_morning the next morning (20:00 to 04:00, early closes too), and all day on weekends and
+# market holidays. Inside it, one participant at a time holds the idle-window lease; the others
+# wait in order of `priority` (lower first). A participant with a `share` has first claim on that
+# part of the lease time used tonight: once it has held more, the ones still under their share
+# come first. A holder checks between rounds and gives way to a higher priority at once, and to
+# another participant's share once it has held the lease for `turn_seconds`.
+
+# Pause every participant while the database server's IO pressure, "full avg10" (percent of
+# time all its tasks stalled on IO) of its own cgroup's io.pressure, is higher. Work on other
+# disks does not count. When the server cannot read the file (no right to read server files,
+# no cgroup v2), the whole machine's /proc/pressure/io is used and the worker logs a warning.
+io_pressure_full_avg10 = 10.0
+# Stop writing while the disk holding the database and source files has less free space than
+# the weekly backup's restore check needs (twice the database, every source file and the
+# 10 GB reserve), or than this floor.
+min_free_gb = 20
+
+[lease]
+# A holder renews the lease while it works; one that stops renewing (a stopped worker) loses
+# it this long after its last renewal, and the next participant takes over.
+seconds = 600
+# A write under the lease is refused when the lease ends sooner than this.
+fence_margin_seconds = 60
+# A participant asks again at least once a minute while it wants the lease; one that has not
+# asked for this long no longer counts as waiting.
+waiting_seconds = 180
+# Before giving way to another participant's share, a holder keeps the lease this long.
+turn_seconds = 900
+
+# Participants in the public code. Optional features register their own
+# (``IDLE_PARTICIPANTS`` in their extension module, priority and share in their own config).
+[participants.backup]
+# The weekly backup reads the whole database and every source file. From `prepare_seconds`
+# before it is due until it ends, every participant gives way and none starts.
+priority = 10
+prepare_seconds = 900
+
+[participants.long_prices]
+# A past index member's first price download (its whole history).
+priority = 80
+share = 0.1
+
+[participants.sec_xbrl_facts]
+# The covered companies' SEC company facts, one company per step, after SEC's daily index
+# (backend/iirp/sec/xbrl_fetch.py).
+priority = 44
+share = 0.1
+
+[participants.season_prior]
+# Once a month: each sector's and calendar month's prior for the seasonality card's estimated
+# chance to rise, from the index members' ten past years (backend/iirp/analysis/season_prior.py).
+priority = 90
+
+[participants.issuer_sic]
+# Each issuer's SIC code from the header of its newest saved filing, read once from the saved
+# files (no request to SEC), 100 issuers per round (backend/iirp/insider/sic.py).
+priority = 60

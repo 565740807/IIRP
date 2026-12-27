@@ -1,0 +1,11 @@
+{
+  "pages": ["/", "/insiders/latest", "/insiders", "/sectors", "/sectors?level=group", "/sectors?tab=rotation", "/sectors?tab=interval", "/sectors?tab=calendar",
+    "/analysis/monthly", "/analysis/monthly?id={monthly}", "/analysis/interval?id={interval}", "/analysis/earnings?a={earnings}",
+    "/analysis/events?a={event_dates}", "/analysis/calendar", "/data", "/data/supplement", "/companies/0000000123",
+    "/companies/0000000123?tab=insider", "/people/0000000456", "/transactions/{transaction}", "/market/%5EGSPC", "/market/QQQ"],
+  "switches": [["/companies/0000000123", "/companies/0000000125"],
+    ["/companies/0000000123?tab=insider", "/companies/0000000125?tab=insider"],
+    ["/companies/0000000123?tab=market", "/companies/0000000125?tab=market"],
+    ["/people/0000000456", "/people/0000000457"], ["/transactions/{transaction}", "/transactions/{split_splt}"],
+    ["/market/QQQ", "/market/SPY"], ["/analysis/monthly?id={monthly}", "/analysis/monthly?id={stalled_history}"]]
+}

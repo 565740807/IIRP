@@ -1,0 +1,161 @@
+# Company size facts (iirp.market.company_size): shares outstanding from SEC's XBRL frames,
+# and per long-term series the latest close, average dollar volume and market value.
+
+[shares]
+# Newest cover-page frames read (dei:EntityCommonStockSharesOutstanding, one per calendar
+# quarter); five quarters reach the last annual report of a company that files only once
+# a year. An instant frame holds the facts dated within 45 days of its quarter's end, so
+# a quarter is read from 45 days before its end.
+cover_quarters = 5
+# Newest quarterly weighted-average frames (diluted, then basic) read for the companies whose
+# cover page counts each share class apart: SEC's frames hold only facts filed without a
+# class, and a weighted average is usually filed for all classes together.
+average_quarters = 2
+# SEC's frames can miss a company's newer reports. On the runs that read frames, a company of
+# a long-term series whose newest frames count is older than this many days (a quarter and a
+# little more), or that has none, is looked up in its list of filings: two requests when its
+# newest report is not the one counted, one otherwise.
+report_after_days = 100
+# A run looks up no more companies once it has read for this many seconds: a source unit is
+# stopped at 110, and SEC is asked at most twice a second for everything the product reads.
+# About 60 companies lag in most weeks and several hundred from January to February, before
+# the annual reports; the rest have their turn on the next days' runs.
+report_seconds = 60
+# A count older than this many days is not used.
+max_age_days = 550
+
+# Listed codes standing for several of the company's counted shares: American depositary
+# shares, and Berkshire Hathaway's Class A, counted in Class B shares. A code not named here
+# stands for one counted share. Ratios are the depositaries' (checked 2026-12-08). A company
+# whose newest report is a 20-F or 40-F and none of whose codes is named here is listed in the
+# run's result (``unregistered``), so foreign issuers listed one for one are named with 1.
+[listed_shares]
+ARM = 1       # one ADS = 1 ordinary share
+ASML = 1      # New York registry shares, one for one
+BIDU = 8      # one ADS = 8 Class A ordinary shares
+"BRK-A" = 1500
+CCEP = 1      # ordinary shares
+CHKP = 1      # ordinary shares
+FER = 1       # ordinary shares
+GFS = 1       # ordinary shares
+JD = 2        # one ADS = 2 Class A ordinary shares
+NTES = 5      # one ADS = 5 ordinary shares
+PDD = 4       # one ADS = 4 Class A ordinary shares
+TCOM = 1      # one ADS = 1 ordinary share
+VOD = 10      # one ADS = 10 ordinary shares
+
+# Days whose saved split changed what one listed share stands for and left the company's own
+# count: a depositary share replaced by, or given another number of, the ordinary shares. The
+# prices before the day are adjusted by it all the same.
+[listing_changes]
+AZN = ["2026-02-02"]  # two depositary shares became one ordinary share, listed on the NYSE
+
+# Companies (by CIK) whose cover page counts each share class apart, so SEC's frames hold no
+# count for them: each class's cover-page count in the newest annual or quarterly report,
+# times its weight here (counted shares per share of the class), summed. A class the report
+# names without a weight leaves the company without a count, so a new class is noticed.
+# Shares with no claim on the common equity (preference, founders' shares) weigh 0.
+[classes.0000016918]   # Constellation Brands: Class A; Class 1 converts one for one
+CommonClassAMember = 1
+ConvertibleCommonStockMember = 1
+[classes.0000047111]   # Hershey: Common Stock; Class B converts one for one
+CommonStockMember = 1
+CommonClassBMember = 1
+[classes.0000096223]   # Jefferies: non-voting common converts into voting common one for one
+VotingCommonStockMember = 1
+NonvotingCommonStockMember = 1
+[classes.0000100493]   # Tyson Foods: Class B converts into Class A one for one
+CommonClassAMember = 1
+CommonClassBMember = 1
+[classes.0000839923]   # Vodafone: ordinary shares
+OrdinarySharesMember = 1
+CumulativeFixedRateSharesOf1Each7PercentMember = 0
+[classes.0000901832]   # AstraZeneca: ordinary shares
+OrdinarySharesMember = 1
+PreferenceSharesMember = 0
+[classes.0000922621]   # Erie Indemnity, in Class A: each Class B converts into 2,400 Class A
+CommonClassAMember = 1
+CommonClassBMember = 2400
+[classes.0001067983]   # Berkshire Hathaway, in Class B: each Class A converts into 1,500 Class B
+CommonClassAMember = 1500
+CommonClassBMember = 1
+[classes.0001075124]   # Thomson Reuters: common shares
+OrdinarySharesMember = 1
+SeriesIiPreferenceSharesMember = 0
+ThomsonReutersFoundersShareMember = 0
+# Ares Management, in Class A: the non-voting common stock shares Class A's economics. Class B
+# and Class C vote but hold no economic interest (Class C matches the Ares Operating Group units
+# others hold, which are exchangeable for Class A); like a REIT's operating partnership units
+# and Blackstone Holdings units, those units are not the company's shares and are not counted.
+# The Series B mandatory convertible preferred converts into Class A only in 2027.
+[classes.0001176948]
+CommonClassAMember = 1
+NonvotingCommonStockMember = 1
+CommonClassBMember = 0
+CommonClassCMember = 0
+SeriesBMandatoryConvertiblePreferredStockMember = 0
+[classes.0001329099]   # Baidu: Class A and Class B ordinary shares
+CommonClassAMember = 1
+CommonClassBMember = 1
+# Visa, in Class A as converted: the conversion rates in Visa's 10-K for the year ended
+# 2026-09-30. Those of Class B-1 to B-3 fall as litigation escrow is released: check yearly.
+[classes.0001403161]
+CommonClassAMember = 1
+CommonClassB1Member = 1.5400
+CommonClassB2Member = 1.4924
+CommonClassB3Member = 1.4773
+CommonClassCMember = 4
+[classes.0001513845]   # Nebius Group: Class A and Class B shares
+CommonClassAMember = 1
+CommonClassBMember = 1
+[classes.0001549802]   # JD.com: Class A and Class B ordinary shares
+CommonClassAMember = 1
+CommonClassBMember = 1
+[classes.0001571996]   # Dell Technologies: Classes A, B and C share alike
+CommonClassAMember = 1
+CommonClassBMember = 1
+CommonClassCMember = 1
+[classes.0001737806]   # PDD Holdings: Class A and Class B ordinary shares
+CommonClassAMember = 1
+CommonClassBMember = 1
+
+[refresh]
+# Inside the idle window, the frames are read again daily within this many days after a
+# quarter's end (when most 10-Q and 10-K reports are filed) and weekly otherwise.
+season_days = 60
+weekly_days = 7
+# The price facts are computed again once a series has new bars, at most this often.
+recompute_minutes = 60
+# A saved close older than this many days (a series that stopped updating) is not used.
+max_close_age_days = 14
+# Average dollar volume: close times volume over this many latest sessions.
+dollar_volume_sessions = 20
+# Series read per statement while computing.
+series_per_read = 10
+
+# The daily check of companies and share counts (iirp.market.identity).
+[identity]
+# A count this far off the company's newest cover page (0.2 = a fifth) is told.
+difference = 0.2
+# A quarterly filer's count comes with every report, at most about 155 days apart.
+quarterly_days = 200
+# The first report after a split is filed within a quarter.
+split_days = 100
+# Findings about a watched stock or one of this many largest members can be told before the open.
+largest = 60
+
+[filters]
+# The values a size filter starts from when it is switched on. Every size filter is off by
+# default (all rows shown).
+# Market cap steps follow finviz's screener size classes: micro from $50 million, small from
+# $300 million, mid from $2 billion, large from $10 billion, mega from $200 billion.
+market_cap_steps = [50_000_000, 300_000_000, 2_000_000_000, 10_000_000_000, 200_000_000_000]
+# Large companies and up.
+market_cap = 10_000_000_000
+# SEC Rule 3a51-1(d) (17 CFR 240.3a51-1): an equity security priced at five dollars or more
+# is not a penny stock.
+price = 5
+# 20-session average dollar volume. No rule sets this; it is a liquidity floor, checked
+# against the saved series (see the size filters' report).
+dollar_volume = 20_000_000
+dollar_volume_steps = [1_000_000, 5_000_000, 20_000_000, 100_000_000]

@@ -1,0 +1,84 @@
+# SEC company facts kept as filed (backend/iirp/sec/xbrl_facts.py): every filing's value of
+# these concepts, in these units, from data.sec.gov/api/xbrl/companyfacts. A concept left out
+# here is not kept; one added is kept from each company's next read.
+#
+# The list is what the readers of company facts use: the share counts optional modules read and
+# the stock checkup's financials (iirp.checkup.facts).
+concepts = [
+  ["dei", "EntityCommonStockSharesOutstanding", "shares"],
+  ["us-gaap", "WeightedAverageNumberOfSharesOutstandingBasic", "shares"],
+  ["us-gaap", "WeightedAverageNumberOfDilutedSharesOutstanding", "shares"],
+  ["us-gaap", "CommonStockSharesOutstanding", "shares"],
+  ["us-gaap", "EarningsPerShareBasic", "USD/shares"],
+  ["us-gaap", "Revenues", "USD"],
+  ["us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax", "USD"],
+  ["us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax", "USD"],
+  ["us-gaap", "SalesRevenueNet", "USD"],
+  ["us-gaap", "CostOfRevenue", "USD"],
+  ["us-gaap", "CostOfGoodsAndServicesSold", "USD"],
+  ["us-gaap", "CostOfGoodsSold", "USD"],
+  ["us-gaap", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization", "USD"],
+  ["us-gaap", "GrossProfit", "USD"],
+  ["us-gaap", "NetIncomeLoss", "USD"],
+  ["us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic", "USD"],
+  ["us-gaap", "ProfitLoss", "USD"],
+  ["us-gaap", "NetCashProvidedByUsedInOperatingActivities", "USD"],
+  ["us-gaap", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations", "USD"],
+  ["us-gaap", "Assets", "USD"],
+  ["us-gaap", "StockholdersEquity", "USD"],
+  ["us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "USD"],
+]
+
+# Reading the covered companies' facts while the machine is otherwise idle
+# (backend/iirp/sec/xbrl_fetch.py; its turn on the idle window is in config/idle.toml).
+# Covered: every member of these indexes since the kept price history starts
+# (config/refresh.toml [long_prices]), former members too, and the watched stocks' companies.
+[fetch]
+enabled = true
+indexes = ["sp500", "nasdaq100"]
+# A company is read again after a report of it appears in SEC's daily index, else after
+# refetch_days; one whose newest filing is older than quiet_after_days after quiet_refetch_days.
+refetch_days = 120
+quiet_after_days = 400
+quiet_refetch_days = 365
+index_days_per_run = 10
+# Wait this many days for an unlisted weekday unless SEC already lists a later index.
+index_wait_days = 3
+# After a provider failure, each reader waits this many hours before requesting indexes again;
+# the checkup's reader also after a day SEC has not published yet.
+index_retry_hours = 6
+# SEC's company facts leave some reports out for months. A report the daily index listed that
+# they still lack report_wait_days later, or that must exist (a quarterly filer's newest there is
+# older than report_after_days), is read from the report itself: the list of the company's
+# filings, which alone gives the file's name, then the newest missing report. At most
+# report_requests requests SEC answered in a calendar quarter: two for each company, so a hundred
+# companies (35 lacked a report in December 2026). Such a company's facts are read again after
+# report_refetch_days; once they have the report, theirs replace it.
+report_wait_days = 3
+report_after_days = 100
+report_refetch_days = 30
+report_requests = 200
+# SEC has no facts for the company: ask again after this many days.
+none_days = 30
+# A failure of the company's own read waits retry_hours, doubled after each, at most
+# retry_max_days.
+retry_hours = 1
+retry_max_days = 7
+# A file with fewer than this share of the facts last read (or without the newest filing
+# already read) is taken as partial: nothing is added and it is read again after
+# partial_retry_hours.
+partial_share = 0.9
+partial_retry_hours = 24
+# A covered company is counted overdue in the poll's result when it has not been read in full
+# for over overdue_days, or returned a partial file more than partial_overdue_reads times in a
+# row.
+overdue_days = 3
+partial_overdue_reads = 3
+# More than this share of the covered companies overdue is a warning on the data page's health
+# list, from the time the share was passed.
+overdue_warn_share = 0.05
+# Facts written to one transaction; a round's steps for this many seconds.
+rows_per_write = 2000
+run_seconds = 300
+# The coverage is compared with the saved companies at most this often.
+sync_minutes = 10

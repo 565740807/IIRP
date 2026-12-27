@@ -1,0 +1,70 @@
+# Added by ./iirp when the restore check's host directory exists (IIRP_RESTORE_HOST_DIR,
+# default ../runtime/restore-check, which ./iirp creates). While a configured directory is
+# missing, as when its disk is not mounted, this file is left out: restore-db does not
+# run, nothing is created on the primary disk, the rest of IIRP starts as usual, and the
+# restore check fails at once (maintenance.restore_server_missing).
+services:
+  # Scratch server of the restore check (scripts/backup.py verify): each check restores a
+  # backup into a new database here and drops it afterwards; idle in between. It runs apart
+  # from the live server, with its data in IIRP_RESTORE_HOST_DIR (best on another disk),
+  # so the check's index builds and writes never wait in the live database's queue. Its
+  # one network has no route out. deploy/compose.restore-limit.yaml caps its disk rates.
+  # The restored source files stay in app-runtime: an SMR disk creates small files at a
+  # few dozen a second, too slow for a quarter of a million.
+  restore-db:
+    init: true
+    stop_grace_period: 35s
+    image: postgres:18.6-bookworm@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af
+    # The directory's owner: PostgreSQL requires its data directory to be its own.
+    user: '${IIRP_RESTORE_HOST_UID:-1000}:${IIRP_RESTORE_HOST_GID:-1000}'
+    environment:
+      POSTGRES_USER: iirp
+      POSTGRES_PASSWORD: ${IIRP_DB_PASSWORD:?Set a private database password}
+      POSTGRES_DB: postgres
+    volumes:
+      - ${IIRP_RESTORE_HOST_DIR:-../runtime/restore-check}:/var/lib/postgresql
+    networks:
+      - restore
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U iirp -d postgres -t 2']
+      interval: 30s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    # Disposable copies: commits need not wait for the disk, and minimal WAL lets each
+    # restored table's rows go straight to their files. fsync stays on, so a host crash
+    # cannot leave a damaged server for the next check.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - maintenance_work_mem=256MB
+      - -c
+      - max_wal_size=4GB
+      - -c
+      - checkpoint_timeout=15min
+      - -c
+      - wal_level=minimal
+      - -c
+      - max_wal_senders=0
+      - -c
+      - synchronous_commit=off
+      - -c
+      - max_parallel_maintenance_workers=2
+    shm_size: 256m
+    mem_limit: 2g
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: '5'
+  web:
+    environment: &restore-env
+      IIRP_RESTORE_SERVER_DIR: /app/restore-db
+    volumes: &restore-mount
+      # restore-db's data, read-only: only for the free space its scratch databases take.
+      - ${IIRP_RESTORE_HOST_DIR:-../runtime/restore-check}:/app/restore-db:ro
+  worker:
+    environment: *restore-env
+    volumes: *restore-mount

@@ -1,0 +1,67 @@
+# Companies that went on under a new SEC number (CIK), a new holding company or a new country, with
+# their shareholders and their ticker, one share for one share. Read for a company's share counts
+# before the change (iirp.market.predecessors.replaced). The successions noticed since filings are
+# kept are recorded by the application (table issuer_predecessor) and win over this table.
+#
+# Edited by hand. ``from`` is the day the new number took over; ``filing`` its registration of a
+# successor issuer (8-K12B) at https://www.sec.gov/Archives/edgar/data/<new CIK>/. Never a company
+# that took over another's ticker, or one of several that merged into a new one.
+
+[successors.0000034088]   # Exxon Mobil, XOM
+to = "0002115436"
+from = 2026-07-01
+filing = "0001193125-26-291990"
+
+[successors.0001001039]   # Walt Disney, DIS: over Twenty-First Century Fox
+to = "0001744489"
+from = 2019-03-20
+filing = "0000950157-19-000301"
+
+[successors.0001288776]   # Google, GOOGL and GOOG: Alphabet
+to = "0001652044"
+from = 2015-10-02
+filing = "0001193125-15-336577"
+
+[successors.0000064670]   # Medtronic, MDT: to Ireland
+to = "0001613103"
+from = 2015-01-27
+filing = "0001193125-15-021837"
+
+[successors.0000104207]   # Walgreen (WAG): Walgreens Boots Alliance, WBA
+to = "0001618921"
+from = 2014-12-31
+filing = "0001193125-14-457671"
+
+[successors.0001364742]   # BlackRock, BLK
+to = "0002012383"
+from = 2024-10-01
+filing = "0001193125-24-229601"
+
+[successors.0000006769]   # Apache, APA: APA Corp
+to = "0001841666"
+from = 2021-03-01
+filing = "0001193125-21-063695"
+
+[successors.0001649338]   # Broadcom Ltd (Singapore), AVGO: Broadcom Inc.
+to = "0001730168"
+from = 2018-04-04
+filing = "0001193125-18-107559"
+
+[successors.0000701221]   # Cigna, CI: over Express Scripts
+to = "0001739940"
+from = 2018-12-20
+filing = "0001140361-18-045479"
+
+[successors.0000108772]   # Xerox, XRX: Xerox Holdings
+to = "0001770450"
+from = 2019-07-31
+filing = "0001193125-19-208837"
+
+[successors.0000885721]   # Express Scripts, ESRX: over Medco
+to = "0001532063"
+from = 2012-04-02
+filing = "0001193125-12-144950"
+
+[successors.0000944868]   # DIRECTV Group, DTV: its successor registered on an S-4, without an 8-K12B
+to = "0001465112"
+from = 2009-11-19

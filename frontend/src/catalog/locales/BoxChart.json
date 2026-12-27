@@ -1,0 +1,20 @@
+{
+  "en": {
+    "plain": "By days after a report",
+    "points": "With every year; the diamond is this year",
+    "long": "Long names and a row without data",
+    "days": "sessions",
+    "longName": "Semiconductors and semiconductor equipment",
+    "shortName": "Banks",
+    "none": "Too few events"
+  },
+  "zh": {
+    "plain": "按财报后的天数",
+    "points": "带每一年，菱形是今年",
+    "long": "长名称和没有数据的一行",
+    "days": "日",
+    "longName": "半导体产品与半导体生产设备行业组",
+    "shortName": "银行",
+    "none": "次数太少"
+  }
+}

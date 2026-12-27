@@ -1,0 +1,120 @@
+# SEC SIC code → the GICS sector it is closest to (backend/iirp/market/sic.py).
+#
+# Used only for a company with neither a GICS sector (the S&P 500 list) nor a Yahoo sector;
+# the page marks such a sector "SIC approx.". SIC (the 1987 Standard Industrial
+# Classification, which EDGAR still assigns to every filer) and GICS divide industries
+# differently, so this is an approximation at the sector level only, never an industry group.
+#
+# No maintained open mapping from SIC to GICS sectors under a license compatible with this
+# repository's was found (December 2026), so the table is written here from the SIC
+# structure: each Major Group (two digits, e.g. 28 Chemicals) goes to the sector most of its
+# companies are in, and the industries GICS puts elsewhere are listed as narrower ranges
+# (e.g. 2830-2836 Drugs in Chemicals → Health Care). Code titles: SEC's list,
+# https://www.sec.gov/search-filings/standard-industrial-classification-sic-code-list
+#
+# Keys are "first-last" four-digit code ranges, values sector ids of config/sector-map.toml.
+# The narrowest range containing a code wins; ranges are either disjoint or nested. Codes in
+# no range (86 membership organizations, 88-99 private households, public administration and
+# nonclassifiable) have no sector.
+
+[ranges]
+# A Agriculture, forestry and fishing
+"0100-0999" = "consumer_staples"
+"0700-0799" = "industrials"        # agricultural services, landscaping
+"0800-0899" = "materials"          # forestry
+
+# B Mining
+"1000-1099" = "materials"          # metal mining
+"1200-1399" = "energy"             # coal; oil and gas extraction and services
+"1400-1499" = "materials"          # nonmetallic minerals
+
+# C Construction
+"1500-1799" = "industrials"
+"1520-1531" = "consumer_discretionary"  # residential builders, operative builders
+
+# D Manufacturing
+"2000-2199" = "consumer_staples"   # food, beverages, tobacco
+"2200-2399" = "consumer_discretionary"  # textiles, apparel
+"2400-2499" = "materials"          # lumber and wood
+"2450-2452" = "consumer_discretionary"  # mobile and prefabricated homes
+"2500-2599" = "consumer_discretionary"  # furniture
+"2600-2699" = "materials"          # pulp, paperboard and packaging
+"2700-2749" = "communication_services"  # newspapers, periodicals, books
+"2750-2799" = "industrials"        # commercial printing, business forms
+"2800-2899" = "materials"          # chemicals
+"2830-2836" = "health_care"        # drugs, diagnostics, biologics
+"2840-2844" = "consumer_staples"   # soap, detergents, cosmetics
+"2900-2999" = "energy"             # petroleum refining
+"3000-3099" = "materials"          # rubber and plastics
+"3010-3011" = "consumer_discretionary"  # tires
+"3100-3199" = "consumer_discretionary"  # leather and footwear
+"3200-3399" = "materials"          # stone, clay, glass; primary metals
+"3400-3499" = "industrials"        # fabricated metal products
+"3410-3412" = "materials"          # metal cans and containers
+"3500-3599" = "industrials"        # industrial machinery
+"3570-3579" = "information_technology"  # computers and office equipment
+"3600-3699" = "information_technology"  # electronic equipment and components
+"3610-3629" = "industrials"        # electrical industrial apparatus
+"3630-3639" = "consumer_discretionary"  # household appliances
+"3640-3649" = "industrials"        # lighting and wiring
+"3650-3652" = "consumer_discretionary"  # household audio and video, records
+"3690-3699" = "industrials"        # miscellaneous electrical equipment, batteries
+"3700-3799" = "industrials"        # aircraft, ships, railroad equipment, defense
+"3710-3716" = "consumer_discretionary"  # motor vehicles and parts
+"3750-3751" = "consumer_discretionary"  # motorcycles, bicycles
+"3790-3799" = "consumer_discretionary"  # travel trailers, campers, other vehicles
+"3800-3899" = "information_technology"  # instruments
+"3812-3812" = "industrials"        # search, detection and navigation systems
+"3826-3826" = "health_care"        # laboratory analytical instruments
+"3840-3851" = "health_care"        # medical, surgical, dental and ophthalmic goods
+"3870-3879" = "consumer_discretionary"  # watches and clocks
+"3900-3999" = "consumer_discretionary"  # jewelry, toys, sporting goods
+
+# E Transportation, communications and utilities
+"4000-4799" = "industrials"        # rail, trucking, air, water transport, logistics
+"4600-4699" = "energy"             # pipelines (not natural gas)
+"4800-4899" = "communication_services"
+"4900-4999" = "utilities"
+"4922-4923" = "energy"             # natural gas transmission
+"4950-4959" = "industrials"        # waste management
+
+# F Wholesale trade
+"5000-5199" = "industrials"        # trading companies and distributors
+"5045-5045" = "information_technology"  # computers and software distribution
+"5047-5047" = "health_care"        # medical and hospital equipment distribution
+"5120-5122" = "health_care"        # drug distribution
+"5140-5149" = "consumer_staples"   # grocery distribution
+"5150-5159" = "consumer_staples"   # farm product raw materials (grain, leaf tobacco)
+"5170-5172" = "energy"             # petroleum products distribution
+
+# G Retail trade
+"5200-5999" = "consumer_discretionary"
+"5330-5331" = "consumer_staples"   # variety stores (GICS consumer staples retail since 2023)
+"5400-5499" = "consumer_staples"   # food stores
+"5910-5912" = "consumer_staples"   # drug stores
+
+# H Finance, insurance and real estate
+"6000-6499" = "financials"
+"6324-6324" = "health_care"        # hospital and medical service plans (managed care)
+"6500-6599" = "real_estate"
+"6700-6799" = "financials"         # holding and investment offices, blank checks
+"6792-6792" = "energy"             # oil royalty traders (mineral and royalty owners)
+"6798-6798" = "real_estate"        # real estate investment trusts
+
+# I Services
+"7000-7099" = "consumer_discretionary"  # hotels
+"7200-7299" = "consumer_discretionary"  # personal services
+"7300-7399" = "industrials"        # business services
+"7310-7319" = "communication_services"  # advertising
+"7370-7379" = "information_technology"  # computer programming, software, data processing
+"7500-7599" = "consumer_discretionary"  # automotive repair and services
+"7510-7519" = "industrials"        # car and truck rental and leasing
+"7600-7699" = "industrials"        # miscellaneous repair
+"7800-7899" = "communication_services"  # motion pictures
+"7900-7999" = "consumer_discretionary"  # amusement and recreation
+"8000-8099" = "health_care"        # health services
+"8100-8199" = "industrials"        # legal services
+"8200-8299" = "consumer_discretionary"  # education
+"8300-8399" = "health_care"        # social services, residential care
+"8700-8799" = "industrials"        # engineering, accounting, research, management
+"8731-8731" = "health_care"        # commercial physical and biological research

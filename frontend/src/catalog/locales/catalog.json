@@ -1,0 +1,38 @@
+{
+  "en": {
+    "title": "Components",
+    "all": "All",
+    "lang": "Language",
+    "lang.en": "English",
+    "lang.zh": "Chinese",
+    "colors": "Colors",
+    "colors.us": "Green up, red down",
+    "colors.colorblind": "Blue up, orange down",
+    "colors.asia": "Red up, green down",
+    "theme": "Appearance",
+    "theme.light": "Light",
+    "theme.dark": "Dark",
+    "input": "Sizes for",
+    "input.auto": "This device",
+    "input.mouse": "Mouse",
+    "input.touch": "Fingers"
+  },
+  "zh": {
+    "title": "组件",
+    "all": "全部",
+    "lang": "语言",
+    "lang.en": "英文",
+    "lang.zh": "中文",
+    "colors": "配色",
+    "colors.us": "绿涨红跌",
+    "colors.colorblind": "蓝涨橙跌",
+    "colors.asia": "红涨绿跌",
+    "theme": "外观",
+    "theme.light": "浅色",
+    "theme.dark": "深色",
+    "input": "尺寸",
+    "input.auto": "按本机",
+    "input.mouse": "鼠标",
+    "input.touch": "手指"
+  }
+}

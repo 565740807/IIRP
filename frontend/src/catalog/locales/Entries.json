@@ -1,0 +1,40 @@
+{
+  "en": {
+    "input": "Text, search and date",
+    "number": "Numbers, with a unit",
+    "select": "Select",
+    "disabled": "Disabled",
+    "invalid": "Not accepted",
+    "textarea": "Longer text",
+    "ticker": "Ticker",
+    "search": "Search a company or person",
+    "day": "Day",
+    "sessions": "trading days",
+    "percent": "Percent",
+    "basis": "Price",
+    "select.narrow": "Select, narrower than its choices",
+    "basis.close": "Close of the day",
+    "basis.open": "Next day's open",
+    "basis.long": "Average of the first hour of trading, weighted by volume",
+    "textarea.text": "List each event with its date, the source and what was expected.\nLeave out anything without a source."
+  },
+  "zh": {
+    "input": "文字、搜索和日期",
+    "number": "数字，带单位",
+    "select": "下拉选择",
+    "disabled": "禁用",
+    "invalid": "出错",
+    "textarea": "长文字",
+    "ticker": "代码",
+    "search": "搜索公司或人名",
+    "day": "日期",
+    "sessions": "个交易日",
+    "percent": "百分比",
+    "basis": "价格",
+    "select.narrow": "下拉选择，比选项窄",
+    "basis.close": "当日收盘价",
+    "basis.open": "次日开盘价",
+    "basis.long": "开盘后第一小时按成交量加权的均价",
+    "textarea.text": "逐条列出事件、日期、来源和当时的预期。\n没有来源的不要写。"
+  }
+}

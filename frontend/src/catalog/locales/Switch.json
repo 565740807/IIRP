@@ -1,0 +1,26 @@
+{
+  "en": {
+    "switch": "Switch",
+    "checkbox": "Checkbox",
+    "one": "Include awards",
+    "two": "Include tax withholding",
+    "long": "Long words",
+    "switch.disabled": "Switch, disabled",
+    "checkbox.disabled": "Checkbox, disabled",
+    "long.text": "Count trades under a plan adopted at least ninety days before the first trade as planned, and leave them out of the net amount",
+    "checkbox.some": "Checkbox for several, some chosen",
+    "all": "All of them"
+  },
+  "zh": {
+    "switch": "开关",
+    "checkbox": "勾选框",
+    "one": "包含授予",
+    "two": "包含代扣税",
+    "long": "长文字",
+    "switch.disabled": "开关，禁用",
+    "checkbox.disabled": "勾选框，禁用",
+    "long.text": "计划在首次交易至少九十天之前采纳的，按计划内交易计，不算进净额",
+    "checkbox.some": "代表几项的勾选框，只选了一部分",
+    "all": "全部"
+  }
+}

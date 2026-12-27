@@ -1,0 +1,629 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+@import "@fontsource-variable/inter";
+/* Marked figures (few windows, a stand-in code): a browser may not slant the upright font
+ * itself (font-synthesis below). */
+@import "@fontsource-variable/inter/wght-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+/*
+ * Fingers rather than a mouse: only for the sizes under "Sizes of controls and blocks" below, so
+ * a component takes its size from them and never asks what device it is on. data-input="touch" or
+ * "mouse" on the root element sets it by hand (the component catalog does).
+ */
+@custom-variant mouse-input {
+  @media not (pointer: coarse) {
+    &:where(:not([data-input="touch"])) { @slot; }
+  }
+  &:where([data-input="mouse"]) { @slot; }
+}
+@custom-variant touch-input {
+  @media (pointer: coarse) {
+    &:where(:not([data-input="mouse"])) { @slot; }
+  }
+  &:where([data-input="touch"]) { @slot; }
+}
+/*
+ * The shell without room for the watched stocks beside the page: a window narrower than 1360px,
+ * or fingers at any width. lib/viewPrefs.ts has the same rule for what is read (COMPACT).
+ */
+@custom-variant compact {
+  @media (width < 1360px) or (pointer: coarse) { @slot; }
+}
+/*
+ * How a page is laid out, by the room its content has: the container "page" that every skeleton
+ * in components/layout opens, so the watchlist beside it counts and the device does not. Only the
+ * skeletons use these; a page puts its parts into one. A window that is higher than wide (a tablet
+ * held upright) stacks like a narrower one. page-roomy and page-huge are page-wide with more room;
+ * a finger's larger text needs more of it. lib/pageWidth.ts reads the same four from --page.
+ */
+@custom-variant page-mid {
+  @container page (700px <= width < 1000px) { @slot; }
+  @container page (1000px <= width < 1360px) {
+    @media (orientation: portrait) { @slot; }
+  }
+}
+@custom-variant page-wide {
+  @container page (1000px <= width < 1360px) {
+    @media (orientation: landscape) { @slot; }
+  }
+  @container page (width >= 1360px) { @slot; }
+}
+@custom-variant page-roomy {
+  @container page (1120px <= width < 1500px) {
+    @media (orientation: landscape) and (not (pointer: coarse)) {
+      &:where(:not([data-input="touch"] *)) { @slot; }
+    }
+  }
+  @container page (width >= 1500px) { @slot; }
+}
+@custom-variant page-huge {
+  @container page (width >= 2128px) { @slot; }
+}
+
+/*
+ * Color tokens. Up/buy and down/sell follow the display settings (lib/colors.ts
+ * sets --up, --down and their soft and flash tints on the root element); the
+ * values here are the default preset (green up, red down). Changes always carry
+ * an explicit + or − sign. The primary action color is near-black ink and
+ * status (--ok) and selection (--selected) have their own colors, so neither
+ * reads as up or down under any preset. Text pairs meet WCAG AA (4.5:1) on the
+ * page, a card, the rail and a control's ground (frontend/tests/colors.test.mjs).
+ * The dark theme (lib/theme.ts puts "dark" on the root element) has its own
+ * values below; whatever names a color here has one there.
+ */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #17181a;
+  --card: #f7f7f8;
+  --card-foreground: #17181a;
+  --popover: #ffffff;
+  --popover-foreground: #17181a;
+  --primary: #17181a;
+  --primary-foreground: #ffffff;
+  --secondary: #ececef;
+  --secondary-foreground: #17181a;
+  --muted: #ececef;
+  --muted-foreground: #666a71;
+  --accent: #ececef;
+  --accent-foreground: #17181a;
+  --destructive: oklch(0.5 0.17 30);
+  --border: #e7e7ea;
+  --input: #dcdce0;
+  --ring: oklch(0.55 0.03 260);
+  --radius: 0.5rem;
+
+  /* Up / buy and down / sell: text, soft background, flash (default preset). */
+  --up: #137333;
+  --up-soft: #edf3ee;
+  --up-flash: #dfebe1;
+  --down: #c5221f;
+  --down-soft: #fdefed;
+  --down-flash: #fce3df;
+  /* Healthy / live status and selected rows: independent of up and down. */
+  --ok: oklch(0.48 0.12 200);
+  --selected: oklch(0.95 0.03 255);
+  --neutral-mark: oklch(0.7 0.01 255);
+  /* The one year or event a chart sets apart from the others; never up or down. */
+  --chart-accent: #7c3aed;
+  /* Which of a few things a line or dot is (lib/colors.ts, SERIES); never up, down or a warning. */
+  --series-1: #b12b6e;
+  --series-2: #1c9da9;
+  --series-3: #aa5ef6;
+  --series-4: #5335ad;
+  --series-5: #7a6a00;
+  /* Delayed data: amber-free so it never looks like "down". */
+  --warn: oklch(0.43 0.09 300);
+  --warn-soft: oklch(0.95 0.025 300);
+  /* Entries the AI marked uncertain: highlighted yellow, with a text label. */
+  --doubt: oklch(0.45 0.09 85);
+  --doubt-soft: oklch(0.96 0.07 98);
+  /* Watched stocks: a gold star, yellow enough to stay apart from every down color. */
+  --watch: #b98900;
+  /* The watchlist rail beside the page, and the chosen part of a segmented control. */
+  --rail: #f6f6f7;
+  --pick: #ffffff;
+  /* What dims the page under a dialog, and under a larger view. */
+  --veil: rgb(0 0 0 / 0.1);
+  --veil-large: rgb(0 0 0 / 0.25);
+  /* A loading placeholder, and the band that sweeps across it. */
+  --skeleton: color-mix(in oklch, var(--muted-foreground) 14%, transparent);
+  --skeleton-band: color-mix(in oklch, var(--muted-foreground) 26%, transparent);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #0f1012;
+  --foreground: #f3f4f5;
+  --card: #1a1b1f;
+  --card-foreground: #f3f4f5;
+  --popover: #2a2c31;
+  --popover-foreground: #f3f4f5;
+  --primary: #f3f4f5;
+  --primary-foreground: #0f1012;
+  --secondary: #26282d;
+  --secondary-foreground: #f3f4f5;
+  --muted: #26282d;
+  --muted-foreground: #a0a4ac;
+  --accent: #26282d;
+  --accent-foreground: #f3f4f5;
+  --destructive: #ff8a80;
+  --border: #2a2c31;
+  --input: #3a3d44;
+  --ring: #7f8795;
+
+  --up: #50c878;
+  --up-soft: #23302b;
+  --up-flash: #2b4335;
+  --down: #ff8078;
+  --down-soft: #36292b;
+  --down-flash: #4f3435;
+  --ok: #5ccfd8;
+  --selected: #212f42;
+  --neutral-mark: #7d8188;
+  --chart-accent: #b79cff;
+  --series-1: #b44f7b;
+  --series-2: #2ca1ab;
+  --series-3: #bb5bee;
+  --series-4: #6a5bb7;
+  --series-5: #7f8a1f;
+  --warn: #c5b0ee;
+  --warn-soft: #30293f;
+  /* A yellow far from the orange that means down in one preset. */
+  --doubt: #ece27a;
+  --doubt-soft: #38361c;
+  --watch: #ecd24a;
+  --rail: #16171a;
+  --pick: #484b53;
+  --veil: rgb(0 0 0 / 0.5);
+  --veil-large: rgb(0 0 0 / 0.6);
+  --skeleton: rgb(160 170 185 / 0.13);
+  --skeleton-band: rgb(160 170 185 / 0.16);
+  /* Shades of Tailwind's own that parts of the page still name: text shades light, grounds dark. */
+  --color-indigo-50: #23263f;
+  --color-indigo-100: #2c3157;
+  --color-indigo-200: #3d4474;
+  --color-indigo-400: #7f88e8;
+  --color-indigo-700: #b0b9ff;
+  --color-emerald-700: #5fd39a;
+  --color-orange-50: #33261a;
+  --color-orange-200: #5c4029;
+  --color-orange-700: #ffb27a;
+  --color-red-50: #3a2324;
+  --color-red-200: #6b3a3a;
+}
+/* The chosen part of a segmented control is lighter still: a gray count in it is too. */
+:root.dark .bg-pick { --muted-foreground: #c6c9cf; }
+/* What floats has a lighter ground in the dark theme, and a control or a line on it lighter ones. */
+:root.dark .bg-popover {
+  --secondary: #383a41;
+  --muted: #383a41;
+  --accent: #383a41;
+  --border: #3f424a;
+}
+
+/*
+ * Sizes of controls and blocks, and the type scale of the shared components: one set for a mouse,
+ * one for fingers. Under 16px a tablet's browser zooms in on a box that takes the focus.
+ */
+:root {
+  --control-h: 32px;
+  --control-radius: 9px;
+  --control-px: 11px;
+  --row-h: 36px;
+  --row-list-h: 44px;
+  --block-radius: 16px;
+  --block-px: 18px;
+  --block-py: 14px;
+  --block-gap: 14px;
+  --topbar-h: 52px;
+  --topbar-px: 16px;
+  --topbar-gap: 6px;
+  --search-w: 240px;
+  /* The words of the guest's mark; in a phone's width its icon alone. */
+  --guest-words: 20rem;
+  --rail-w: 272px;
+  --rail-drawer-w: 320px;
+  /* A watched stock's small line, and its price and change. */
+  --rail-line: 54px;
+  --rail-price: 72px;
+
+  --type-price: 42px;
+  --type-display: 30px;
+  --type-answer: 26px;
+  --type-figure: 22px;
+  --type-heading: 20px;
+  --type-block: 14px;
+  --type-body: 14px;
+  --type-entry: 14px;
+  --type-table: 13px;
+  --type-caption: 12px;
+
+  /* A smaller or lower window: tighter blocks and a smaller price. Fingers keep their own sizes. */
+  @media (width < 1500px) {
+    --block-px: 14px;
+    --block-gap: 12px;
+    --rail-w: 240px;
+    --type-price: 38px;
+  }
+  /* English sentences run longer than Chinese ones. */
+  &:where(:lang(en)) { --type-answer: 23px; }
+  @media (height < 760px) and (not (pointer: coarse)) {
+    --type-price: 32px;
+    --type-answer: 21px;
+  }
+
+  @variant touch-input {
+    --control-h: 44px;
+    --control-radius: 12px;
+    --control-px: 14px;
+    --row-h: 50px;
+    --row-list-h: 58px;
+    --block-radius: 20px;
+    --block-px: 20px;
+    --block-py: 18px;
+    --block-gap: 16px;
+    --topbar-h: 64px;
+    --rail-w: 300px;
+    --rail-price: 80px;
+
+    --type-price: 46px;
+    --type-heading: 24px;
+    --type-block: 17px;
+    --type-body: 15px;
+    --type-entry: 16px;
+    --type-table: 15px;
+    --type-caption: 13px;
+  }
+  /* English says the same in more letters. */
+  &:where(:lang(en)) { --type-answer: 23px; }
+  @variant mouse-input {
+    /* A laptop's window: narrower, or low. */
+    @media (width < 1500px) {
+      --block-px: 14px;
+      --block-gap: 12px;
+      --search-w: 176px;
+      --rail-w: 240px;
+      --rail-line: 40px;
+      --rail-price: 68px;
+      --type-price: 38px;
+    }
+    @media (height < 760px) {
+      --type-price: 32px;
+      --type-answer: 21px;
+    }
+  }
+  @media (width < 700px) {
+    --type-answer: 21px;
+    --topbar-px: 6px;
+    --topbar-gap: 0px;
+    --guest-words: 0px;
+  }
+}
+
+/*
+ * A page's margins, and what is left of the window under the top bar. --bar-height is the lower
+ * edge of all that stays in view above a page's content: the top bar here, and more where a
+ * skeleton keeps a chart or a row of its own in view.
+ */
+:root {
+  --page-px: 22px;
+  --page-py: 16px;
+  --page-pb: 16px;
+  --page-h: calc(100dvh - var(--topbar-h));
+  --bar-height: var(--topbar-h);
+  @media (width < 1500px) {
+    --page-px: 16px;
+    --page-py: 14px;
+    --page-pb: 14px;
+  }
+  @variant touch-input {
+    --page-px: 20px;
+    --page-py: 6px;
+    --page-pb: 16px;
+  }
+}
+
+/*
+ * How long things move, by what moves: a hover or press, a menu or veil, a page's content, a side
+ * panel, a new row dropping in. lib/motion.ts has the same values for motion and the charts
+ * (tests/motion.test.mjs compares them).
+ */
+:root {
+  --motion-press: 100ms;
+  --motion-pop: 150ms;
+  --motion-page: 200ms;
+  --motion-panel: 250ms;
+  --motion-arrive: 300ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * The typeface: the device's own Chinese font beside Inter, or a set the reader chose
+ * (lib/font.ts), whose names come first and are drawn once their files are there. Each has the
+ * weights and spacing it reads best with.
+ */
+:root {
+  --family-device: "Inter Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --family: var(--family-device);
+  --family-title: var(--family);
+}
+:root[data-font="plex"] {
+  --family: "IBM Plex Sans Variable", "IBM Plex Sans SC", var(--family-device);
+  & body { font-weight: 430; }
+}
+:root[data-font="hanken"] {
+  --family: "Hanken Grotesk Variable", "Noto Sans SC Variable", var(--family-device);
+  & body { font-weight: 420; }
+  & .tabular-nums { letter-spacing: 0.008em; }
+}
+:root[data-font="serif"] {
+  --family: "Inter Variable", "Noto Sans SC Variable", var(--family-device);
+  --family-title: "Source Serif 4 Variable", "Noto Serif SC Variable", var(--family-device);
+  & :is(.text-answer, h1, [data-card] > header :is(h2, h3), article :is(h1, h2, h3)) {
+    font-family: var(--family-title);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  & .text-answer { font-weight: 560; line-height: 1.38; }
+  /* Numbers stay in the text's font, also in a title. */
+  & .tabular-nums { font-family: var(--family); }
+}
+
+@theme inline {
+  --font-sans: var(--family);
+  --font-heading: var(--family-title);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-up-flash: var(--up-flash);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-down-flash: var(--down-flash);
+  --color-neutral-mark: var(--neutral-mark);
+  --color-ok: var(--ok);
+  --color-selected: var(--selected);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-doubt: var(--doubt);
+  --color-doubt-soft: var(--doubt-soft);
+  --color-watch: var(--watch);
+  --color-rail: var(--rail);
+  --color-pick: var(--pick);
+  --color-veil: var(--veil);
+  --color-veil-large: var(--veil-large);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-control: var(--control-radius);
+  --radius-block: var(--block-radius);
+  /* h-control, min-h-row, px-block-x, gap-blocks, w-rail … (named in lib/utils.ts too). */
+  --spacing-control: var(--control-h);
+  --spacing-control-x: var(--control-px);
+  --spacing-row: var(--row-h);
+  --spacing-row-list: var(--row-list-h);
+  --spacing-block-x: var(--block-px);
+  --spacing-block-y: var(--block-py);
+  --spacing-blocks: var(--block-gap);
+  --spacing-topbar: var(--topbar-h);
+  --spacing-rail: var(--rail-w);
+  --text-price: var(--type-price);
+  --text-price--line-height: 1.12;
+  --text-display: var(--type-display);
+  --text-display--line-height: 1.15;
+  --text-answer: var(--type-answer);
+  --text-answer--line-height: 1.35;
+  --text-figure: var(--type-figure);
+  --text-figure--line-height: 1.25;
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: 1.4;
+  --text-block: var(--type-block);
+  --text-block--line-height: 1.45;
+  --text-body: var(--type-body);
+  --text-body--line-height: 1.45;
+  --text-entry: var(--type-entry);
+  --text-entry--line-height: 1.45;
+  --text-table: var(--type-table);
+  --text-table--line-height: 1.45;
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: 1.45;
+  --transition-duration-press: var(--motion-press);
+  --transition-duration-pop: var(--motion-pop);
+  --transition-duration-page: var(--motion-page);
+  --transition-duration-panel: var(--motion-panel);
+  --transition-duration-arrive: var(--motion-arrive);
+  --ease-settle: var(--motion-ease);
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-progress: progress 1.2s ease-in-out infinite;
+}
+
+/*
+ * Type and spacing scale. Body text is 14px (text-sm) and never under 13px;
+ * tables, captions and notes are 12px (text-xs), the smallest size used
+ * anywhere. Headings have three fixed levels: the page title, a section title
+ * and a card title. Cards share one radius, border and padding, and stacked
+ * parts of a page are 1rem apart (space-y-4).
+ */
+@utility page-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility section-title {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+@utility card-title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+@utility note {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: var(--muted-foreground);
+}
+@utility panel {
+  border-radius: var(--radius);
+  border-width: 1px;
+  border-color: transparent;
+  background-color: var(--card);
+}
+
+/*
+ * Touch screens: a small control takes a finger's tap a little past its edges (to 24px or
+ * more; --touch-hit-x / -y widen it), and fields are 16px so Safari does not zoom the page
+ * into one. Nothing changes in look or for a mouse.
+ */
+@utility touch-hit {
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--touch-hit-y, 6px)) calc(-1 * var(--touch-hit-x, 4px));
+    }
+  }
+}
+@media (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* Indeterminate thin progress line. */
+@keyframes progress {
+  0% { transform: translateX(-100%) scaleX(0.4); }
+  100% { transform: translateX(250%) scaleX(0.4); }
+}
+
+/* Without motion, a bar of unknown length is striped so it never reads as complete. */
+@media (prefers-reduced-motion: reduce) {
+  .progress-unknown {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      135deg, var(--color-primary) 0 4px, transparent 4px 10px);
+    opacity: 0.6;
+  }
+}
+
+/*
+ * A loading placeholder: a translucent gray, so it reads on the card and the page in both themes,
+ * with a band sweeping across it. Without motion it stays still and the
+ * block it waits in says that it is loading.
+ */
+/* The veil under a dialog or a larger view: it fades in dimming the page and blurs it only once
+   it has appeared, and stops blurring as soon as it starts to fade out. A backdrop blur is drawn
+   again on every frame over the whole window, so on the frames that answer the click or the key
+   it made opening and closing slow; the blur stays while the view is open. --veil-blur sets it. */
+@keyframes veil-in {
+  from { opacity: 0; }
+}
+@keyframes veil-out {
+  to { opacity: 0; }
+}
+@keyframes veil-blur {
+  from { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  to { -webkit-backdrop-filter: blur(var(--veil-blur)); backdrop-filter: blur(var(--veil-blur)); }
+}
+@utility veil {
+  --veil-blur: 4px;
+  &[data-state="open"] { animation: veil-in 100ms ease-out, veil-blur 1ms linear 150ms both; }
+  &[data-state="closed"] { animation: veil-out 100ms ease-in both; }
+}
+/* Motion that repeats on the page under a veil (the refresh bar and its spinner, a skeleton's band)
+   stands still while the veil is there (lib/bodyMark): each of its frames would draw the whole window's blur
+   again, and the frame that answers a click waits behind them. Named class by class: a match on
+   part of a class name would have every element of the page styled again as the veil comes and goes,
+   and `body:has(…)` as anything at all is added. */
+body[data-veiled] #root :is(.motion-safe\:animate-spin, .motion-safe\:animate-progress,
+  .motion-safe\:animate-breathe, .animate-spin, .animate-pulse),
+body[data-veiled] #root .skeleton::after { animation-play-state: paused; }
+
+@layer components {
+  /* A card is told apart by its ground: one put together by hand (rounded, border, bg-card) keeps
+   * the border's width, so nothing moves, and shows none unless it names a color. Goes with the
+   * last of them (check-ui.mjs counts them). */
+  .rounded-lg.border.bg-card:not(.border-dashed) { border-color: transparent; }
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--skeleton);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent,
+      var(--skeleton-band), transparent);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground text-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Between the light and the dark theme nothing fades (lib/theme.ts). */
+:root.theme-changing :is(*, ::before, ::after) { transition: none !important; }
+
+/* The checks and their samples name classes that no page uses: none is built for them. */
+@source not "../check-ui.mjs";
+@source not "../check-ui.json";
+@source not "../tests/{samples,checkUi.test.mjs}";
+@source not "./**/check-ui.json";

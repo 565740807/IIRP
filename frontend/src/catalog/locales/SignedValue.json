@@ -1,0 +1,18 @@
+{
+  "en": {
+    "percent": "Percent",
+    "ratio": "Ratio",
+    "money": "Money",
+    "number": "Number",
+    "none": "Rounds to zero, missing, without color",
+    "large": "Large"
+  },
+  "zh": {
+    "percent": "百分比",
+    "ratio": "比率",
+    "money": "金额",
+    "number": "数字",
+    "none": "四舍五入为零、缺失、不上色",
+    "large": "大字"
+  }
+}

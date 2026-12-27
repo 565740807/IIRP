@@ -1,0 +1,32 @@
+{
+  "en": {
+    "label": "Change after an insider purchase",
+    "card": "On a card",
+    "narrow": "Too narrow: scrolls sideways, names stay",
+    "held": "After",
+    "d5": "5 days",
+    "d20": "20 days (current)",
+    "long": "Until the next earnings report",
+    "count": "Trades",
+    "average": "Average",
+    "median": "Median",
+    "best": "Best",
+    "worst": "Worst",
+    "total": "All"
+  },
+  "zh": {
+    "label": "内部人买入后的涨跌",
+    "card": "放在卡片上",
+    "narrow": "放不下时横向滑动，名称留在左边",
+    "held": "之后",
+    "d5": "5 天",
+    "d20": "20 天（当前）",
+    "long": "到下一次财报公布为止",
+    "count": "次数",
+    "average": "平均",
+    "median": "中位",
+    "best": "最好",
+    "worst": "最差",
+    "total": "合计"
+  }
+}

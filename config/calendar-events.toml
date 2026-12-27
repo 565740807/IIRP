@@ -1,0 +1,244 @@
+# Built-in calendar event windows (iirp.analysis.calendar_events): public holidays, seasons and
+# months, and options expirations. Names and notes are in the locales
+# (ui.analysis.calendar.event.<key>); the dates follow from the rules below and the NYSE calendar.
+#
+# Groups are listed in page order; each event names its group. An event's ``rule`` is one of:
+#
+# - ``holiday``: the ``before`` sessions before a holiday and the ``after`` sessions after it. The
+#   holiday is placed by its nominal date, so the window is the same whether the exchange closed on
+#   the day, on an observed day or not at all (a weekend date). ``dates`` lists the date rules by
+#   era: ``from`` / ``until`` (years, inclusive), then either ``month`` + ``day``, ``month`` +
+#   ``weekday`` (0 Monday … 6 Sunday) + ``nth`` (1 first … -1 last), or ``easter`` (days from Easter
+#   Sunday). ``single_days``: also report the session just before and just after the holiday.
+# - ``month_turn``: the last ``before`` sessions of each listed month and the first ``after``
+#   sessions of the next month.
+# - ``month_start``: the first ``count`` sessions of each listed month.
+# - ``months``: from the first session of ``start`` (month) through the last session of ``end``;
+#   an ``end`` before ``start`` ends in the next year.
+# - ``expiry_week``: the Monday-to-Friday week of the third Friday of each listed month, or the
+#   week ``weeks_after`` weeks later.
+#
+# ``first_year``: the first year counted (a holiday first observed that year, an expiration
+# first listed that year). ``barometer``: also report how the rest of the year (February through
+# December) went after the window rose or fell. ``source``: a reference shown with the event.
+
+[[group]]
+key = "holiday"
+
+[[group]]
+key = "season"
+
+[[group]]
+key = "options"
+
+# --- holidays ------------------------------------------------------------------------------
+
+[[event]]
+key = "new_year"
+group = "holiday"
+rule = "holiday"
+dates = [{ month = 1, day = 1 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "mlk_day"
+group = "holiday"
+rule = "holiday"
+first_year = 1998
+dates = [{ month = 1, weekday = 0, nth = 3 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "presidents_day"
+group = "holiday"
+rule = "holiday"
+dates = [{ until = 1970, month = 2, day = 22 }, { from = 1971, month = 2, weekday = 0, nth = 3 }]
+before = 3
+after = 3
+single_days = true
+source = "https://en.wikipedia.org/wiki/Uniform_Monday_Holiday_Act"
+
+[[event]]
+key = "good_friday"
+group = "holiday"
+rule = "holiday"
+dates = [{ easter = -2 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "memorial_day"
+group = "holiday"
+rule = "holiday"
+dates = [{ until = 1970, month = 5, day = 30 }, { from = 1971, month = 5, weekday = 0, nth = -1 }]
+before = 3
+after = 3
+single_days = true
+source = "https://en.wikipedia.org/wiki/Uniform_Monday_Holiday_Act"
+
+[[event]]
+key = "juneteenth"
+group = "holiday"
+rule = "holiday"
+first_year = 2022
+dates = [{ month = 6, day = 19 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "independence_day"
+group = "holiday"
+rule = "holiday"
+dates = [{ month = 7, day = 4 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "labor_day"
+group = "holiday"
+rule = "holiday"
+dates = [{ month = 9, weekday = 0, nth = 1 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "thanksgiving"
+group = "holiday"
+rule = "holiday"
+dates = [{ until = 1941, month = 11, weekday = 3, nth = -1 },
+         { from = 1942, month = 11, weekday = 3, nth = 4 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+[[event]]
+key = "christmas"
+group = "holiday"
+rule = "holiday"
+dates = [{ month = 12, day = 25 }]
+before = 3
+after = 3
+single_days = true
+source = "https://www.nyse.com/markets/hours-calendars"
+
+# --- seasons and months --------------------------------------------------------------------
+
+[[event]]
+key = "santa_rally"
+group = "season"
+rule = "month_turn"
+months = [12]
+before = 5
+after = 2
+source = "https://en.wikipedia.org/wiki/Santa_Claus_rally"
+
+[[event]]
+key = "thanksgiving_trade"
+group = "season"
+rule = "holiday"
+dates = [{ until = 1941, month = 11, weekday = 3, nth = -1 },
+         { from = 1942, month = 11, weekday = 3, nth = 4 }]
+before = 1
+after = 1
+source = "https://en.wikipedia.org/wiki/Calendar_effect"
+
+[[event]]
+key = "first_five_days"
+group = "season"
+rule = "month_start"
+months = [1]
+count = 5
+barometer = true
+source = "https://en.wikipedia.org/wiki/January_effect"
+
+[[event]]
+key = "january"
+group = "season"
+rule = "months"
+start = 1
+end = 1
+barometer = true
+source = "https://en.wikipedia.org/wiki/January_effect"
+
+[[event]]
+key = "september"
+group = "season"
+rule = "months"
+start = 9
+end = 9
+source = "https://en.wikipedia.org/wiki/Calendar_effect"
+
+[[event]]
+key = "october"
+group = "season"
+rule = "months"
+start = 10
+end = 10
+source = "https://en.wikipedia.org/wiki/Calendar_effect"
+
+[[event]]
+key = "sell_in_may"
+group = "season"
+rule = "months"
+start = 5
+end = 10
+source = "https://en.wikipedia.org/wiki/Sell_in_May"
+
+[[event]]
+key = "winter_half"
+group = "season"
+rule = "months"
+start = 11
+end = 4
+source = "https://en.wikipedia.org/wiki/Sell_in_May"
+
+[[event]]
+key = "turn_of_month"
+group = "season"
+rule = "month_turn"
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+before = 1
+after = 3
+source = "https://en.wikipedia.org/wiki/Calendar_effect"
+
+# --- options expirations -------------------------------------------------------------------
+
+[[event]]
+key = "quad_witching"
+group = "options"
+rule = "expiry_week"
+first_year = 1984
+months = [3, 6, 9, 12]
+source = "https://en.wikipedia.org/wiki/Triple_witching_hour"
+
+[[event]]
+key = "after_quad_witching"
+group = "options"
+rule = "expiry_week"
+first_year = 1984
+months = [3, 6, 9, 12]
+weeks_after = 1
+source = "https://en.wikipedia.org/wiki/Triple_witching_hour"
+
+[[event]]
+key = "monthly_expiry"
+group = "options"
+rule = "expiry_week"
+first_year = 1973
+months = [1, 2, 4, 5, 7, 8, 10, 11]
+source = "https://en.wikipedia.org/wiki/Expiration_(options)"

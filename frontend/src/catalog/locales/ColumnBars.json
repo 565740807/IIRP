@@ -1,0 +1,42 @@
+{
+  "en": {
+    "months": "Median by month, best to worst behind it",
+    "years": "Each year against the market",
+    "counts": "Counts, with the present one marked",
+    "range": "best to worst",
+    "tick": "S&P 500",
+    "open": "in progress",
+    "m1": "Jan",
+    "m2": "Feb",
+    "m3": "Mar",
+    "m4": "Apr",
+    "m5": "May",
+    "m6": "Jun",
+    "m7": "Jul",
+    "m8": "Aug",
+    "m9": "Sep",
+    "m10": "Oct",
+    "m11": "Nov",
+    "m12": "Dec"
+  },
+  "zh": {
+    "months": "各月中位，细线是最好到最差",
+    "years": "每年和大盘比",
+    "counts": "计数，标出现在这一根",
+    "range": "最好到最差",
+    "tick": "标普 500",
+    "open": "进行中",
+    "m1": "1月",
+    "m2": "2月",
+    "m3": "3月",
+    "m4": "4月",
+    "m5": "5月",
+    "m6": "6月",
+    "m7": "7月",
+    "m8": "8月",
+    "m9": "9月",
+    "m10": "10月",
+    "m11": "11月",
+    "m12": "12月"
+  }
+}

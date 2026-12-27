@@ -1,0 +1,24 @@
+{
+  "en": {
+    "usual": "Compare with",
+    "sp500": "S&P 500",
+    "none": "Nothing",
+    "other": "Another fund",
+    "field": "In a field, with notes",
+    "scope": "Trades to count",
+    "scope.note": "Applies to every total on the page",
+    "long": "Purchases and sales on the open market, plans included",
+    "long.note": "Awards, gifts and tax withholding stay out"
+  },
+  "zh": {
+    "usual": "对比",
+    "sp500": "标普 500",
+    "none": "不比较",
+    "other": "其他基金",
+    "field": "放在一项设置里，带说明",
+    "scope": "统计哪些交易",
+    "scope.note": "页面上的合计都按它算",
+    "long": "公开市场的买入和卖出，含计划内的",
+    "long.note": "授予、赠与和代扣税不计"
+  }
+}

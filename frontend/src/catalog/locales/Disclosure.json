@@ -1,0 +1,14 @@
+{
+  "en": {
+    "line": "A line that opens",
+    "summary": "How the sources stand",
+    "more": "Details",
+    "content": "What is closed is not on the page: it is drawn when the line is opened."
+  },
+  "zh": {
+    "line": "能展开的一行",
+    "summary": "来源状态",
+    "more": "详情",
+    "content": "收着的时候不在页面上，展开时才画。"
+  }
+}

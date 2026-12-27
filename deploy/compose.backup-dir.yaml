@@ -1,0 +1,20 @@
+# Added by ./iirp when IIRP_BACKUP_HOST_DIR is set in deploy/.env: backups (dumps,
+# manifests and their object pool) are kept in that host directory, which belongs on
+# another disk than Docker's volumes (the database and the source files). The web
+# container (./iirp backup, restore-verify, the storage summary) and the worker (the
+# weekly backup) both use it. Both run as uid 10001 and join the directory's group
+# (IIRP_BACKUP_HOST_GID, default 1000), which needs write access. A host directory
+# missing at start is created empty by Docker on the primary disk; backups detect
+# that and fail instead of writing there.
+x-backup-dir: &backup-dir
+  environment:
+    IIRP_BACKUP_DIR: /app/backups
+    # Total size the backups may take there (default 100 GiB, as in iirp.config).
+    IIRP_BACKUP_MAX_BYTES: ${IIRP_BACKUP_MAX_BYTES:-107374182400}
+  group_add:
+    - '${IIRP_BACKUP_HOST_GID:-1000}'
+  volumes:
+    - ${IIRP_BACKUP_HOST_DIR}:/app/backups
+services:
+  web: *backup-dir
+  worker: *backup-dir

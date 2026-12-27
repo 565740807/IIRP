@@ -1,0 +1,32 @@
+{
+  "en": {
+    "level": "Two series, both starting at 1",
+    "offsets": "Around an event, with a range",
+    "meeting": "Lines that end close together",
+    "many": "Many years, the median and this year",
+    "empty": "Nothing to compare",
+    "sector": "Technology",
+    "index": "S&P 500",
+    "mean": "Average",
+    "event": "Event",
+    "range": "95% range",
+    "median": "Median",
+    "long": "Semiconductors and semiconductor equipment, equal weight",
+    "standIn": "Stand-in"
+  },
+  "zh": {
+    "level": "两条线，都从 1 开始",
+    "offsets": "事件前后，带区间",
+    "meeting": "线尾靠得很近",
+    "many": "很多年份、中位和今年",
+    "empty": "没有可比的",
+    "sector": "信息技术",
+    "index": "标普 500",
+    "mean": "平均",
+    "event": "事件日",
+    "range": "95% 区间",
+    "median": "中位",
+    "long": "半导体产品与半导体生产设备，等权重",
+    "standIn": "替代代码"
+  }
+}

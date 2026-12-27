@@ -1,0 +1,24 @@
+{
+  "en": {
+    "ways": "Rising, falling, gray",
+    "few": "Flat, with a gap, empty",
+    "fill": "Filling its cell",
+    "rising": "Last 40 sessions, rising",
+    "falling": "Last 40 sessions, falling",
+    "gray": "Last 40 sessions",
+    "flat": "Unchanged",
+    "gap": "One day missing",
+    "none": "No prices"
+  },
+  "zh": {
+    "ways": "上涨、下跌、灰色",
+    "few": "不变、有缺、没有",
+    "fill": "撑满格子",
+    "rising": "近 40 日，上涨",
+    "falling": "近 40 日，下跌",
+    "gray": "近 40 日",
+    "flat": "没有变化",
+    "gap": "缺一天",
+    "none": "没有价格"
+  }
+}

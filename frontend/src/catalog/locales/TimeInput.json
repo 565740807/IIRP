@@ -1,0 +1,4 @@
+{
+  "en": { "time": "A 24-hour time, may be empty", "disabled": "Disabled", "name": "Release time (US Eastern)", "none": "No time given", "hint": "24-hour clock, HH:MM" },
+  "zh": { "time": "24 小时制时刻，可以留空", "disabled": "禁用", "name": "公布时刻（美东）", "none": "没有时刻", "hint": "24 小时制，时:分" }
+}

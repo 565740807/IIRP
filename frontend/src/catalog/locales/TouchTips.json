@@ -1,0 +1,18 @@
+{
+  "en": {
+    "info": "Explanation mark",
+    "trigger": "Tip on a button",
+    "cut": "Cut-off text: a tap shows all of it",
+    "title": "Text with a title",
+    "float": "Free float",
+    "tip": "Shares outstanding less those held by insiders and long-term holders."
+  },
+  "zh": {
+    "info": "说明记号",
+    "trigger": "按钮上的提示",
+    "cut": "被截断的文字：点一下看全",
+    "title": "带标题的文字",
+    "float": "自由流通股",
+    "tip": "流通在外的股份减去内部人和长期股东持有的部分。"
+  }
+}

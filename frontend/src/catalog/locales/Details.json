@@ -1,0 +1,14 @@
+{
+  "en": {
+    "closed": "Closed",
+    "open": "Open",
+    "summary": "3 series without prices",
+    "text": "Drawn only while the line is open."
+  },
+  "zh": {
+    "closed": "收起",
+    "open": "展开",
+    "summary": "3 个序列没有价格",
+    "text": "展开时才画出来。"
+  }
+}

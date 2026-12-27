@@ -1,0 +1,473 @@
+{
+  "any-order.spec.ts": true,
+  "double-press.spec.ts": true,
+  "insider-overview.spec.ts": [
+    "a company's row opens its totals and the trades behind them",
+    "what is looked for opens over the page, by the keyboard too, and Escape closes it"
+  ],
+  "person-page.spec.ts": [
+    "a person's trades: chosen by keyboard",
+    "a person's page: the sentence names the range",
+    "the wheel over a long list of trades"
+  ],
+  "latest-filings.spec.ts": [
+    "the arrow keys choose a filing, whose trade stays while newer ones come in",
+    "another type of trade shows its own filings and no trade of the last ones",
+    "where there is no room beside the list a filing opens over it, and closing leads back to its row",
+    "several trades of one line are shown one at a time",
+    "a line worth more than its company shows the amount as filed"
+  ],
+  "layout.spec.ts": true,
+  "quick-choices.spec.ts": true,
+  "analysis-source.spec.ts": [
+    "interval source line"
+  ],
+  "market-status-line.spec.ts": [
+    "the market strips keep their placeholders' height when the quotes come"
+  ],
+  "chart-points.spec.ts": [
+    "without points there is no track",
+    "points sit in a track under the candles"
+  ],
+  "column-menu.spec.ts": [
+    "the column menu names each trade column as its header does"
+  ],
+  "company-loading.spec.ts": [
+    "every overview block shows its content or a moving outline while reads are slow",
+    "is retried with a note, and only the last failure is an error",
+    "a row rested on is read ahead: the page opens on it at once and marks only then",
+    "the home page reads every watched company ahead, one at a time, and stops when hidden",
+    "stop at the first busy answer",
+    "a quiet minute on the home page reads the side panel no more than before",
+    "without motion the outline stands still and says it is loading"
+  ],
+  "company-overview.spec.ts": [
+    "the heat's figures keep inside their cells, written tight in a narrower block",
+    "the chart marks insider trades and reads the span chosen",
+    "figures and filings come from the server; All N is its count",
+    "the Insider summary loading, failing and marking amounts",
+    "the overview reads its history, summary and candles once, whatever range is kept",
+    "#chart, #insider and #earnings find and highlight their block",
+    "each block's arrow opens its full view",
+    "the arrows that name the stock link only once its ticker is known",
+    "a company without a ticker has no arrow to an analysis of it",
+    "older links with a range or rows open the insiders; n alone keeps the overview",
+    "the month card and the heat show the monthly study of the stored prices",
+    "without long-term prices the month card's Compute starts the monthly study",
+    "a two-class issuer reads its saved class and names the other",
+    "without a complete past year the card names no next month and draws no medians",
+    "a failed seasonality read"
+  ],
+  "conclusion.spec.ts": [
+    "monthly heat table footer at",
+    "monthly years switch between bars",
+    "a month chosen in the chart",
+    "the large view of the ranking",
+    "an interval of one ticker",
+    "an interval of several tickers",
+    "interval names local long-term daily prices",
+    "the years legend swatch"
+  ],
+  "conditions.spec.ts": [
+    "without a result the conditions stand open",
+    "a result folds its conditions into a summary",
+    "a first run hands focus to the summary",
+    "a ticker searched from a result fills the conditions panel",
+    "the conditions open only once the result has loaded",
+    "a result that fails to load",
+    "a benchmark changed in the drawer"
+  ],
+  "data-table.spec.ts": [
+    "a joint filing row names one filer",
+    "selecting a trade leaves the cells of the trade table mounted"
+  ],
+  "earnings.spec.ts": [
+    "dates arrive before verification",
+    "uncertain duplicate quarter",
+    "Yahoo row keeps its identity",
+    "stopping discovery explains missing pages",
+    "Yahoo to SEC merge preserves",
+    "manual session conflicts survive",
+    "a 1000-character note survives"
+  ],
+  "events-input.spec.ts": [
+    "a pasted answer stays over a reload",
+    "an edited prompt template is still there"
+  ],
+  "event-stats.spec.ts": [
+    "fiscal quarters are a way of grouping"
+  ],
+  "event-details.spec.ts": [
+    "a line of the list shows its event",
+    "without room beside the list"
+  ],
+  "event-paths.spec.ts": [
+    "event paths identify the pointer",
+    "the legend lists every path",
+    "several chosen paths stay readable",
+    "a selected line is pinned before removal",
+    "touch interaction",
+    "legend clicks that arrive before the page updates",
+    "a redraw keeps the line under a resting pointer"
+  ],
+  "health.spec.ts": [
+    "on a later visit the system state stays put",
+    "a problem says what to do"
+  ],
+  "loading.spec.ts": [
+    "lazy route shows skeletons"
+  ],
+  "overview-snapshot.spec.ts": true,
+  "switch-stock.spec.ts": true,
+  "price-wait.spec.ts": [
+    "stalled trade prices finish at 150 seconds",
+    "home: changing visible rows",
+    "home: failure stops reads",
+    "overview: one notice retries",
+    "1440px offline and stalled notices"
+  ],
+  "predecessors.spec.ts": [
+    "the old issuer's page opens the successor's, which marks the predecessor's filing",
+    "a search for the historical code opens the successor and says so"
+  ],
+  "reading-scroll.spec.ts": [
+    "after a reload",
+    "back from a company returns",
+    "shortening the old list",
+    "on a narrow page the feed scrolls with the window",
+    "in a narrow window the list comes back too"
+  ],
+  "recovery.spec.ts": [
+    "API answers name the build",
+    "a missing page chunk reloads the page once",
+    "a chunk request that fails on the way",
+    "a chunk still missing after the reload",
+    "settings whose code is missing reloads once",
+    "are dropped as it opens recovers by itself"
+  ],
+  "refresh.spec.ts": [
+    "company chart: update now",
+    "cold detail charts request snapshots"
+  ],
+  "routine-mark.spec.ts": [
+    "the mark states its rule below it on hover or focus and is absent from rows without a label"
+  ],
+  "sec-tickers.spec.ts": true,
+  "late-answers.spec.ts": true,
+  "size-filters.spec.ts": [
+    "size filters are off by default and every company shows with its market cap",
+    "switching market cap on starts from the configured value and hides smaller companies",
+    "dollar volume needs saved bars; price falls back to the trade price"
+  ],
+  "smoke.spec.ts": [
+    "searching a ticker stored locally offers its monthly analysis",
+    "detail pages show their path",
+    "a trade opened from a company or person page",
+    "a person's page waits for the name",
+    "completed monthly and event results",
+    "dialogs, columns and URL preferences persist",
+    "a link's stated filters win",
+    "watchlist stars and home filter",
+    "leaving Insider keeps the destination"
+  ],
+  "splits.spec.ts": [
+    "a purchase before a split shows in today's shares with the filed values on hover",
+    "a purchase before a reverse split shows in today's shares",
+    "the overview's chart, its recent trades and the trade's page are in today's shares"
+  ],
+  "states.spec.ts": true,
+  "trade-page.spec.ts": [
+    "the other rows of a filing are read when they are asked for"
+  ],
+  "typing.spec.ts": true,
+  "stock-header.spec.ts": [
+    "a stock with neither a quote nor saved closes",
+    "a price that fails to load",
+    "the monthly tab starts the analysis",
+    "a double click on the monthly tab",
+    "a start that fails",
+    "the earnings tab opens the earnings page",
+    "the price view opens from the keyboard",
+    "the chart is a line until candles are chosen",
+    "pointing at the chart reads that session",
+    "a watched stock's marks stand in the head"
+  ],
+  "market-page.spec.ts": [
+    "a fund's chart goes back five years",
+    "an instrument without kept prices asks for them once",
+    "the chosen page is what the way back leads to",
+    "the code of a company's stock opens the company's page"
+  ],
+  "stock-insiders.spec.ts": [
+    "choosing someone keeps their trades",
+    "a month of this year is marked on the chart",
+    "another range offers its stretch of the chart",
+    "a trade is chosen in the list and on the chart alike",
+    "a wide window has two topics"
+  ],
+  "supplement-paste.spec.ts": true,
+  "supplement-index.spec.ts": [
+    "the index dates flow from the changes to a saved and removed import",
+    "a long change list fills its prompt in batches with small requests"
+  ],
+  "supplement.spec.ts": [
+    "the supplement flow from the gaps to a saved and removed import",
+    "the dividends prompt is filled with small requests",
+    "linked codes narrow the gap list until show all",
+    "many linked codes are named by the first"
+  ],
+  "summary-tickers.spec.ts": [
+    "the summary's ticker field runs",
+    "the result's own tickers do not run again",
+    "codes that cannot run are explained",
+    "a summary value opens the drawer",
+    "several tickers run from the summary",
+    "one ticker fetches its dates",
+    "the result's own ticker opens its dates",
+    "tickers from the summary fill the prompt"
+  ],
+  "tasks.spec.ts": [
+    "updating the index lists or daily prices reads the tasks again",
+    "pausing a task says where it went, on the Data page and in the drawer"
+  ],
+  "ticker-review.spec.ts": [
+    "interval: local review blocks invalid",
+    "a review in flight cannot submit",
+    "earnings dates review unknown input",
+    "event prompts suggest a joined code",
+    "first-use",
+    "known tickers keep the run button",
+    "1 mixed tickers keep the run button",
+    "custom benchmarks check locally",
+    "twenty-one event tickers",
+    "a saved set and the analysis shown clear a blocked benchmark",
+    "pasted aliases that resolve to one event",
+    "error clears when switching to",
+    "a stale custom-reference failure"
+  ],
+  "today-provisional.spec.ts": [
+    "a research includes today by default and the switch is remembered",
+    "once today's daily bar is saved the research reads as it is",
+    "an open research follows its replacement once a read with today finds it superseded",
+    "a read waiting for a newer quote keeps the last one with today",
+    "this year's excess stays while the benchmark's quote refreshes",
+    "on a day without a session nothing is added and nothing is asked for"
+  ],
+  "today-trades.spec.ts": [
+    "a trade window ending today shows its provisional value and the switch beside n",
+    "a transaction marks a window ending today",
+    "on a day without a session there is no switch and no provisional value"
+  ],
+  "today-windows.spec.ts": [
+    "an event analysis includes today by default and marks the provisional window",
+    "an event analysis without a window reaching today has no today line",
+    "once today's daily bar is saved the event analysis reads as it is",
+    "the rotation includes today by default and the switch is shared",
+    "on a day without a session the rotation adds nothing and asks for nothing"
+  ],
+  "trade-marks.spec.ts": [
+    "the insiders' list marks a 10b5-1 sale after its action",
+    "daily sales merge into no more marks than candles, listed on hover",
+    "a company with few trades keeps a triangle per trade",
+    "hover text stays while a later read leaves the chart as drawn",
+    "a mark's hover text stays when the chart is redrawn under a still pointer",
+    "the chart beside the insiders keeps its hover text through a rerender",
+    "a trade's chart with day lines and windows is not redrawn by a rerender"
+  ],
+  "watchlist-collapse.spec.ts": [
+    "put the panel away and back with its button",
+    "below 1360px the panel is a drawer",
+    "a row in the drawer opens the stock",
+    "a closed drawer loads no dragging",
+    "a row's small line has the stock's last closes"
+  ],
+  "watchlist-extended.spec.ts": [
+    "the extended-hours line follows the market clock",
+    "rows with an extended-hours line drag into place and filter by sector"
+  ],
+  "watchlist-marks.spec.ts": [
+    "marks it seen at the time the page read its data",
+    "marks nothing seen",
+    "a two-class company marks its watched other class seen",
+    "the big-move threshold is saved from the settings window"
+  ],
+  "watchlist-rail-marks.spec.ts": [
+    "the side panel shows three marks in order and the rest on hover",
+    "a mark opens its block; once seen the Insider mark leaves and the others stay"
+  ],
+  "watchlist-order.spec.ts": [
+    "drag a watched stock into place",
+    "move a watched stock with the keyboard",
+    "a refused order puts the list back",
+    "a slow save keeps the new order",
+    "sort by today's change, remembered",
+    "sorted by change, every row asks for quotes"
+  ],
+  "watchlist-rail.spec.ts": [
+    "the side panel lists watched stocks in order",
+    "a watched fund without a company page opens its market page",
+    "add one code with Enter or paste several",
+    "share one quote request per refresh point",
+    "scrolling the home page re-reads the side panel only for its own quotes"
+  ],
+  "watchlist-remove.spec.ts": [
+    "remove a watched stock from the side panel",
+    "a code without a company is removed",
+    "pressing remove neither opens the stock nor starts a move",
+    "remove with the keyboard",
+    "a refused removal brings the row back",
+    "on a touch screen rows are moved and removed after Edit"
+  ],
+  "watchlist-sectors.spec.ts": [
+    "filter the side panel by sector",
+    "moving stocks of one sector",
+    "removing a sector's last stock"
+  ],
+  "candle-accessibility.spec.ts": [
+    "the default palette notice switches once and remembers dismissal",
+    "dismissing the palette notice keeps the user's colors",
+    "palette is kept without a notice",
+    "saved colors are confirmed before offering",
+    "a palette notice seen without an action",
+    "the palette notice sits above the top bar"
+  ],
+  "ui-wording.spec.ts": [
+    "search only offers analysis",
+    "a missing company does not start"
+  ],
+  "overview-truncation.spec.ts": [
+    "a filing's line opens its trade from the keyboard"
+  ],
+  "optional-marks.spec.ts": true,
+  "quick-changes.spec.ts": true,
+  "overnight.spec.ts": [
+    "in the overnight hours the side panel says so and each row shows its overnight trade",
+    "the stock header shows the overnight trade beside the close, or that there is none",
+    "the home strip says overnight and shows SPY and QQQ under their indexes",
+    "sorted by change in the overnight hours, the rows follow the change they show",
+    "a long overnight price leaves a four-letter code and its three marks whole"
+  ],
+  "ndx-sectors.spec.ts": [
+    "sector strip defaults keep existing requests and selection persists across pages",
+    "Nasdaq tooltip reports coverage contributors and update time"
+  ],
+  "insider-stats.spec.ts": [
+    "the totals are the server's, drawn from the trades of the lists",
+    "filed today reads today's filings; an empty day names the latest one",
+    "the sector table opens larger with each sector's industry groups",
+    "a chosen sector is shared among its industry groups"
+  ],
+  "page-snapshots.spec.ts": [
+    "stale snapshot stays visible during background refresh"
+  ],
+  "first-screen.spec.ts": true,
+  "home.spec.ts": [
+    "a new filing drops in at the top, and waits while the reader is on the list",
+    "further down new filings wait for the button",
+    "on a narrow page the button for new filings stays under the top bar",
+    "the filters stand behind one button",
+    "a line of the feed opens its trade beside the page, and closing leads back to it",
+    "the watched stocks with changes are listed",
+    "without watched stocks the list of changes says how to add one",
+    "a tap anywhere on a changed stock"
+  ],
+  "market-extensions.spec.ts": true,
+  "data-guests.spec.ts": [
+    "the owner pauses guests' saving and clears their data",
+    "the guest card is one line while the entry is off"
+  ],
+  "top-navigation.spec.ts": [
+    "the top bar highlights the current page",
+    "where the search has no room",
+    "the menu leads to the tasks"
+  ],
+  "guest.spec.ts": [
+    "the guest top bar offers only the pages open to guests",
+    "a section's tabs lead a guest to its pages; a linked analysis shows its own",
+    "pages the guest entry does not offer say so instead of loading",
+    "loading the guest pages sends no writes",
+    "the guest entry refuses writes and the owner's reads with a message code"
+  ],
+  "guest-sandbox.spec.ts": [
+    "a guest's watchlist and colors are theirs alone",
+    "a guest without an identity has no watchlist, star or settings",
+    "a guest's saved data is gone once its three hours have passed",
+    "loading pages as a guest with an identity saves nothing",
+    "a guest's request for a new stock's prices is theirs alone",
+    "a guest without an identity asks for nothing on a new stock's page",
+    "a guest's refused request says why",
+    "a guest with an identity starts an analysis of their own",
+    "a guest's event list and its analysis are theirs alone",
+    "a guest's earnings tab has no date import and the prompt is only to copy",
+    "a guest without an identity reads an analysis but starts none"
+  ],
+  "feed-suspect-amount.spec.ts": [
+    "a line worth more than the company shows its filed amount greyed, as a mismatch does"
+  ],
+  "sectors-still.spec.ts": true,
+  "sectors-list.spec.ts": [
+    "a sector's row, tile and K-line choose what the preview shows",
+    "the order and the ETFs picked for an analysis live in the address",
+    "an industry group unfolds its reference ETFs and Back returns to the sectors",
+    "rows slide to their new places unless less motion is asked for"
+  ],
+  "failed-reads.spec.ts": true,
+  "settings.spec.ts": [
+    "links from before the subjects had addresses",
+    "settings open beside the page",
+    "colors that cannot be saved",
+    "an update that cannot be switched"
+  ],
+  "contrast.spec.ts": true,
+  "theme.spec.ts": true,
+  "font.spec.ts": [
+    "the device's font asks for no other files",
+    "a chosen font shows at once, in the charts too, and the next visit starts with it",
+    "goes back to the saved one and says so"
+  ],
+  "calendar-events.spec.ts": [
+    "the calendar page offers to restore the codes and ranking last chosen there",
+    "calendar events rank each group and keep the ranking in the link",
+    "a chosen event stands beside the list, and in full in the middle until Escape or Back",
+    "in a narrow window the event slides out, and Escape and Back put it away",
+    "without a chosen order the windows running or beginning next lead",
+    "four codes each have a column, in a narrow window too",
+    "codes in the link are read; a code outside the long-term store is named, not fetched"
+  ],
+  "seasonal-default.spec.ts": [
+    "the monthly page opens on its default research without starting one",
+    "the interval page opens on its default research without starting one",
+    "a link naming tickers opens them, not the default research",
+    "restore last conditions runs the conditions last used here",
+    "the past years offer 20 and 30",
+    "a superseded default research is not fetched again from the page",
+    "an index fund's default research names no sector instead of none twice"
+  ],
+  "sector-activity.spec.ts": [
+    "the ranking says how this year's places differ from the usual ones",
+    "the monthly table switches to activity and volume and keeps the choice in the link",
+    "a cell opens that ETF's month year by year and Escape closes it",
+    "a failed read of the cell's month shows in the panel with a retry"
+  ],
+  "sector-events.spec.ts": [
+    "the calendar events tab shows each event by sector and opens a cell's event",
+    "the calendar events tab describes the sectors even from the industry group level"
+  ],
+  "task-list.spec.ts": true,
+  "touch-basics.spec.ts": [
+    "a tap opens an explanation and a tap elsewhere closes it",
+    "a tap on a trade's insider names the joint filers",
+    "fields are 16px so the page is not zoomed into them",
+    "an explanation's mark and a crumb take a tap of at least 24 high",
+    "a tap on a heat cell shows its title and a second tap hides it",
+    "a shown title closes with a tap elsewhere and with another page",
+    "a tap on a link with a tip follows it without leaving the tip open",
+    "a tap on a link in a block follows it and shows no title",
+    "a swipe starting on the daily chart scrolls the page",
+    "two fingers still zoom the zoomable chart",
+    "a swipe starting on the zoomable chart scrolls the page",
+    "an explanation opens on hover and a click does not keep it open",
+    "fields and small targets keep their desktop size",
+    "the zoomable chart zooms with the wheel and pans with a drag"
+  ]
+}

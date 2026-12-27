@@ -1,0 +1,28 @@
+{
+  "en": {
+    "errors": "Problems by line",
+    "warnings": "Passed, with something to look at",
+    "empty": "Empty",
+    "checking": "Being checked",
+    "failed": "The check failed",
+    "label": "JSON from the AI",
+    "url": "must be an http:// or https:// link",
+    "date": "the date must be YYYY-MM-DD, got 28.7.2026",
+    "whole": "Something about the whole answer, which has no line of its own to show in the box above",
+    "passed": "2 events · SAMP",
+    "offline": "The IIRP server cannot be reached."
+  },
+  "zh": {
+    "errors": "按行列出的错误",
+    "warnings": "通过，有提醒",
+    "empty": "空的",
+    "checking": "正在检查",
+    "failed": "检查没有成功",
+    "label": "AI 返回的 JSON",
+    "url": "必须是 http:// 或 https:// 链接",
+    "date": "日期须为 YYYY-MM-DD，收到 28.7.2026",
+    "whole": "关于整份回答的问题，没有对应的某一行，所以不能点",
+    "passed": "2 条 · SAMP",
+    "offline": "连不上 IIRP 服务器。"
+  }
+}

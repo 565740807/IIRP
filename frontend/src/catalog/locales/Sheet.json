@@ -1,0 +1,16 @@
+{
+  "en": {
+    "left": "From the left, under a top bar",
+    "right": "From the right",
+    "open": "Open",
+    "title": "Watchlist",
+    "text": "The page behind it does not move."
+  },
+  "zh": {
+    "left": "从左边、顶栏下面滑出",
+    "right": "从右边滑出",
+    "open": "打开",
+    "title": "自选",
+    "text": "后面的页面不动。"
+  }
+}
