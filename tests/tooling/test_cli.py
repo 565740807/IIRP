@@ -700,6 +700,27 @@ def test_browser_failure_keeps_logs_and_removes_the_whole_temporary_stack(
             assert command[command.index("--shm-size") + 1] == "2g"
 
 
+def test_a_clocks_web_process_ends_with_all_it_started():
+    import sys
+
+    from scripts import e2e
+
+    # Like a web process that open connections keep from stopping, with its guest process.
+    script = ("import signal, subprocess, sys, time\n"
+              "signal.signal(signal.SIGTERM, signal.SIG_IGN)\n"
+              "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\n"
+              "print('started', flush=True)\n"
+              "time.sleep(120)\n")
+    child = subprocess.Popen([sys.executable, "-c", script], stdout=subprocess.PIPE, text=True,
+                             start_new_session=True)
+    assert child.stdout.readline() == "started\n"
+    e2e.end_group(child, patience=0.2)
+    assert child.returncode == -signal.SIGKILL
+    # Both held the pipe: it ends only when the second one is gone too.
+    assert child.stdout.read() == ""
+    child.stdout.close()
+
+
 def test_clocks_run_together_as_far_as_the_machine_allows(monkeypatch):
     from scripts import e2e
 

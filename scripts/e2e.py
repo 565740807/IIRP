@@ -430,6 +430,22 @@ def docker(app_image, postgres_image, frontend, argv=()):
     summarize(runs)
 
 
+def end_group(child, patience=10):
+    """Ends a process started in a session of its own and everything it started. Killing the web
+    process alone would leave its guest process on the port, answering the next clock's tests with
+    the old clock."""
+    child.terminate()
+    try:
+        child.wait(timeout=patience)
+    except subprocess.TimeoutExpired:
+        pass
+    try:
+        os.killpg(child.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    child.wait()
+
+
 def native(argv=()):
     """CI owns its isolated PostgreSQL service; this owns every web child process."""
     options = parse(argv)
@@ -453,7 +469,8 @@ def native(argv=()):
             child = subprocess.Popen([sys.executable, "-m", "scripts.e2e_server", "--clock", clock,
                                       "--port", str(port), "--output", str(artifacts)], cwd=ROOT,
                                      stdout=log, stderr=log,
-                                     env={**os.environ, "IIRP_GUEST_DB_PASSWORD": guest_password})
+                                     env={**os.environ, "IIRP_GUEST_DB_PASSWORD": guest_password},
+                                     start_new_session=True)
             try:
                 for _ in range(180):
                     if child.poll() is not None:
@@ -470,12 +487,7 @@ def native(argv=()):
                 run_clock(result, scenario, artifacts, options.playwright,
                           lambda command: browser(artifacts, command))
             finally:
-                child.terminate()
-                try:
-                    child.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    child.kill()
-                    child.wait()
+                end_group(child)
     summarize(runs)
 
 
