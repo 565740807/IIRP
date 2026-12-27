@@ -10,9 +10,10 @@ if (!output) throw new Error("IIRP_E2E_OUTPUT_DIR is required (outside the repos
 const batch = process.env.IIRP_E2E_BATCH;
 const report = path.join(output, batch ? `results-${batch}.json` : "results.json");
 
-// Clocks running beside each other share the CPU (`iirp e2e` passes how many): a test then takes up
-// to twice as long as on its own, and so do the limits that only catch one that hangs.
-const patience = Number(process.env.IIRP_E2E_CLOCKS) > 1 ? 2 : 1;
+// Clocks running beside each other share the CPU (`iirp e2e` passes how many), and a hosted CI
+// runner has few and uneven CPUs: a test then takes up to twice as long as on its own, and so do
+// the limits that only catch one that hangs.
+const patience = Number(process.env.IIRP_E2E_CLOCKS) > 1 || process.env.CI ? 2 : 1;
 
 // The Chinese project runs the tests that check translated text and layout. Behaviour that does not
 // depend on the language (requests, ordering, keyboard, links, history, timing, data states) runs
